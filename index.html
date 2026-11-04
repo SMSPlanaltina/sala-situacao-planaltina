@@ -684,6 +684,7 @@
                       <th class="py-3 px-4">Ação / Boa Prática Avaliada no Eixo</th>
                       <th class="py-3 px-4 text-right">Volume / Resultado</th>
                       <th id="aps-diag-th-perc" class="py-3 px-4 text-right">% sobre Total / Base</th>
+                      <th id="aps-diag-th-faltosos" class="py-3 px-4 text-right">Faltosos / Busca Ativa</th>
                       <th class="py-3 px-4 text-center">Prioridade de Gestão</th>
                     </tr>
                   </thead>
@@ -1992,13 +1993,22 @@
 
         const numDisplay = p.num ? String(p.num).padStart(2, '0') : String(idx + 1).padStart(2, '0');
 
+        // Calcula automaticamente quantos usuários faltam (Busca Ativa) em relação ao total da unidade
+        const faltosos = Math.max(0, refBase - p.val);
+        const textoFaltosos = eixoKey === 'mais_acesso'
+          ? '<span class="text-slate-400 font-normal">Fluxo de Agenda</span>'
+          : (faltosos > 0
+              ? `<span class="text-rose-600 dark:text-rose-400 font-bold">${fmtNum(faltosos, 0)} pendentes</span>`
+              : `<span class="text-emerald-600 dark:text-emerald-400 font-bold">0 (100% coberto)</span>`);
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors';
         tr.innerHTML = `
-          <td class="py-2.5 px-4 font-mono text-slate-400">#${numDisplay}</td>
+          <td class="py-2.5 px-4 font-mono text-slate-400">${numDisplay}</td>
           <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200">${p.label}</td>
           <td class="py-2.5 px-4 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtNum(p.val, 0)}</td>
           <td class="py-2.5 px-4 text-right tabular-nums text-slate-500">${fmtNum(percRel, 2)}%</td>
+          <td class="py-2.5 px-4 text-right tabular-nums">${textoFaltosos}</td>
           <td class="py-2.5 px-4 text-center">${badge}</td>
         `;
         tbody.appendChild(tr);
