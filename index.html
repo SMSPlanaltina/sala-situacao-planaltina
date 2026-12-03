@@ -379,10 +379,16 @@
                 <h3 id="table-title" class="text-sm font-semibold text-slate-900 dark:text-white">Detalhamento Mensal Auditável (2026)</h3>
                 <p id="table-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Alinhamento numérico tabular estrito para inspeção rápida</p>
               </div>
-              <button onclick="exportCurrentCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                Exportar Planilha Modelo (14 Indicadores)
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <a id="pqavs-open-sheets-link" href="https://docs.google.com/spreadsheets/d/1sStxMAe37762VnU_wjDsH5D1o0bP_5Rm069vkHlUpC0/edit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-1.5 transition">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  Abrir Planilha Oficial (Google Sheets)
+                </a>
+                <button onclick="exportCurrentCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  Exportar Planilha Modelo (14 Indicadores)
+                </button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -420,10 +426,10 @@
             <div onclick="switchMainTab('aps')" class="cursor-pointer bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition shadow-sm">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Atenção Primária (APS)</span>
-                <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">25 eSF em 22 UBS</span>
+                <span id="exec-aps-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">25 eSF em 22 UBS</span>
               </div>
-              <div class="text-2xl font-bold tabular-nums mb-1">11.832 atend./mês</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Volume mensal consolidado da rede de Atenção Primária (4.260 programados e 7.572 espontâneos).</p>
+              <div id="exec-aps-volume" class="text-2xl font-bold tabular-nums mb-1">11.832 atend./mês</div>
+              <p id="exec-aps-desc" class="text-xs text-slate-500 dark:text-slate-400">Volume mensal consolidado da rede de Atenção Primária (4.260 programados e 7.572 espontâneos).</p>
             </div>
 
             <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -474,12 +480,12 @@
                 <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-md px-2.5 py-1 border border-slate-200 dark:border-slate-700">
                   <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 mr-1.5"></i>
                   <span class="text-slate-500 dark:text-slate-400 mr-1">Competência:</span>
-                  <select id="aps-select-mes" class="bg-transparent font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer">
+                  <select id="aps-select-mes" onchange="handleApsSelectionChange()" class="bg-transparent font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer">
                     <option value="2026-07" selected>Julho / 2026</option>
                   </select>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60 font-medium">
-                  <strong>Fonte:</strong> e-Gestor APS / SIAPS (Base Local PEC)
+                <span id="aps-sync-source-badge" class="px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60 font-medium">
+                  <strong>Fonte:</strong> SIAPS / e-Gestor APS (Base Embarcada)
                 </span>
                 <span class="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60 font-medium">
                   <strong>Rede Ativa:</strong> 25 eSF em 22 UBS
@@ -496,14 +502,14 @@
                 </label>
                 <div class="relative">
                   <select id="aps-select-eixo" onchange="handleApsSelectionChange()" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
-                    <option value="mais_acesso" selected>C1 — Mais Acesso à Atenção Primária (Dados Reais • Jul/2026)</option>
-                    <option value="infantil">C2 — Cuidado no Desenvolvimento Infantil (Dados Reais • Jul/2026)</option>
-                    <option value="gestacao">C3 — Cuidado na Gestação e Puerpério (Dados Reais • Jul/2026)</option>
-                    <option value="diabetes">C4 — Cuidado da Pessoa com Diabetes (Estrutura em Homologação)</option>
-                    <option value="hipertensao">C5 — Cuidado da Pessoa com Hipertensão (Estrutura em Homologação)</option>
-                    <option value="idoso">C6 — Cuidado da Pessoa Idosa (Estrutura em Homologação)</option>
-                    <option value="mulher">C7 — Cuidado da Mulher na Prevenção do Câncer (Estrutura em Homologação)</option>
-                    <option value="bucal_emulti">Anexo V — Saúde Bucal (eSB) e Equipes eMulti (Estrutura em Homologação)</option>
+                    <option value="mais_acesso" selected>C1 — Mais Acesso à Atenção Primária (Dados Reais)</option>
+                    <option value="infantil">C2 — Cuidado no Desenvolvimento Infantil (Dados Reais)</option>
+                    <option value="gestacao">C3 — Cuidado na Gestação e Puerpério (Dados Reais)</option>
+                    <option value="diabetes">C4 — Cuidado da Pessoa com Diabetes (Planilha Pronta • Aguardando Dados)</option>
+                    <option value="hipertensao">C5 — Cuidado da Pessoa com Hipertensão (Dados Reais)</option>
+                    <option value="idoso">C6 — Cuidado da Pessoa Idosa (Dados Reais)</option>
+                    <option value="mulher">C7 — Cuidado da Mulher na Prevenção do Câncer (Dados Reais)</option>
+                    <option value="bucal_emulti">Anexo V — Saúde Bucal (eSB) e Equipes eMulti (Em Homologação)</option>
                   </select>
                 </div>
               </div>
@@ -511,12 +517,37 @@
               <!-- Seletor Suspenso 2: Unidade / Equipe Analisada -->
               <div id="aps-team-selector-wrapper" class="min-w-0">
                 <label for="aps-select-equipe" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 truncate">
-                  2. Unidade / Equipe Analisada (25 eSF • INE Equipe + UBS)
+                  2. Equipe / Unidade Básica de Saúde (25 eSF • Nome da UBS + CNES)
                 </label>
                 <div class="relative">
                   <select id="aps-select-equipe" onchange="handleApsSelectionChange()" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
                     <!-- Preenchido dinamicamente pelo JS -->
                   </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AVISO LIMPO QUANDO EIXO AINDA NÃO POSSUI DADOS REAIS NA COMPETÊNCIA -->
+          <div id="aps-empty-axis-notice" class="hidden bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-6 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex-shrink-0">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1.5">
+                <h3 id="aps-empty-axis-title" class="text-sm font-bold text-slate-900 dark:text-white">Eixo aguardando alimentação de dados reais</h3>
+                <p id="aps-empty-axis-desc" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  Nenhum dado fictício ou estimado está sendo exibido. Para ativar este eixo na competência selecionada, preencha as 25 linhas na aba correspondente da Planilha Google oficial e clique em "Sincronizar Agora" na seção de auditoria abaixo.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button onclick="syncAllFromGoogleSheets(false)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    Sincronizar Agora
+                  </button>
+                  <a id="aps-empty-open-sheets" href="https://docs.google.com/spreadsheets/d/1sStxMAe37762VnU_wjDsH5D1o0bP_5Rm069vkHlUpC0/edit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    Abrir Planilha Google
+                  </a>
                 </div>
               </div>
             </div>
@@ -710,8 +741,8 @@
                   </span>
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 font-bold">Líder Municipal</span>
                 </div>
-                <h4 id="podium-1-name" class="text-base font-bold text-slate-900 dark:text-white truncate">eSF 10 — Parque Itapuã I</h4>
-                <p id="podium-1-cnes" class="text-xs text-slate-500 dark:text-slate-400 mb-3">CNES 2438593 • UBS ESF 10 Parque Itapuã I</p>
+                <h4 id="podium-1-name" class="text-base font-bold text-slate-900 dark:text-white truncate">eSF 10 — UBS 10 • Parque Itapuã I</h4>
+                <p id="podium-1-cnes" class="text-xs text-slate-500 dark:text-slate-400 mb-3">CNES 2438593 • UBS 10 • Parque Itapuã I</p>
                 <div class="flex items-baseline justify-between pt-2 border-t border-amber-200/60 dark:border-amber-800/40">
                   <div>
                     <span class="text-[10px] uppercase text-slate-400 font-semibold block">Pontuação no Eixo</span>
@@ -732,8 +763,8 @@
                   </span>
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">2ª Maior Nota</span>
                 </div>
-                <h4 id="podium-2-name" class="text-base font-bold text-slate-900 dark:text-white truncate">eSF 03 — Qd 04 Leste</h4>
-                <p id="podium-2-cnes" class="text-xs text-slate-500 dark:text-slate-400 mb-3">CNES 2438666 • UBS ESF 03 Qd 04 Leste</p>
+                <h4 id="podium-2-name" class="text-base font-bold text-slate-900 dark:text-white truncate">eSF 03 — UBS 03 • Setor Leste</h4>
+                <p id="podium-2-cnes" class="text-xs text-slate-500 dark:text-slate-400 mb-3">CNES 2438666 • UBS 03 • Setor Leste</p>
                 <div class="flex items-baseline justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
                   <div>
                     <span class="text-[10px] uppercase text-slate-400 font-semibold block">Pontuação no Eixo</span>
@@ -754,8 +785,8 @@
                   </span>
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 font-semibold">3ª Maior Nota</span>
                 </div>
-                <h4 id="podium-3-name" class="text-base font-bold text-slate-900 dark:text-white truncate">eSF 04 — Qd 02 Leste</h4>
-                <p id="podium-3-cnes" class="text-xs text-slate-500 dark:text-slate-400 mb-3">CNES 2438631 • UBS ESF 04 e ESF 19 Qd 02 Leste</p>
+                <h4 id="podium-3-name" class="text-base font-bold text-slate-900 dark:text-white truncate">eSF 04 — UBS 04/19 • Setor Leste</h4>
+                <p id="podium-3-cnes" class="text-xs text-slate-500 dark:text-slate-400 mb-3">CNES 2438631 • UBS 04/19 • Setor Leste</p>
                 <div class="flex items-baseline justify-between pt-2 border-t border-orange-200/50 dark:border-orange-900/40">
                   <div>
                     <span class="text-[10px] uppercase text-slate-400 font-semibold block">Pontuação no Eixo</span>
@@ -774,7 +805,7 @@
               <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-200 dark:border-sky-900/50 flex items-center justify-between">
                 <div>
                   <span class="text-[11px] font-bold uppercase text-sky-600 dark:text-sky-400">Total Geral no Mês (25 eSF)</span>
-                  <div id="rank-total-geral" class="text-2xl font-bold tabular-nums mt-0.5">16.092</div>
+                  <div id="rank-total-geral" class="text-2xl font-bold tabular-nums mt-0.5">11.832</div>
                   <span class="text-[11px] text-slate-500 font-mono">Soma de todas as unidades</span>
                 </div>
                 <span class="w-3 h-10 rounded-full bg-sky-500"></span>
@@ -783,7 +814,7 @@
               <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-indigo-200 dark:border-indigo-900/50 flex items-center justify-between">
                 <div>
                   <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">Média por Equipe / UBS</span>
-                  <div id="rank-media-equipe" class="text-2xl font-bold tabular-nums mt-0.5">643,7</div>
+                  <div id="rank-media-equipe" class="text-2xl font-bold tabular-nums mt-0.5">473,3</div>
                   <span class="text-[11px] text-slate-500 font-mono">Atendimentos / mês por eSF</span>
                 </div>
                 <span class="w-3 h-10 rounded-full bg-indigo-500"></span>
@@ -793,7 +824,7 @@
                 <div>
                   <span class="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Demanda Programada (Rede)</span>
                   <div id="rank-total-prog" class="text-2xl font-bold tabular-nums mt-0.5">4.260</div>
-                  <span id="rank-perc-prog" class="text-[11px] text-slate-500 font-mono">Média Planaltina: 25,52%</span>
+                  <span id="rank-perc-prog" class="text-[11px] text-slate-500 font-mono">Média Planaltina: 36,32%</span>
                 </div>
                 <span class="w-3 h-10 rounded-full bg-emerald-500"></span>
               </div>
@@ -801,8 +832,8 @@
               <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 flex items-center justify-between">
                 <div>
                   <span class="text-[11px] font-bold uppercase text-amber-600 dark:text-amber-400">Demanda Espontânea (Rede)</span>
-                  <div id="rank-total-esp" class="text-2xl font-bold tabular-nums mt-0.5">11.832</div>
-                  <span id="rank-perc-esp" class="text-[11px] text-slate-500 font-mono">73,5% do volume mensal</span>
+                  <div id="rank-total-esp" class="text-2xl font-bold tabular-nums mt-0.5">7.572</div>
+                  <span id="rank-perc-esp" class="text-[11px] text-slate-500 font-mono">Média Planaltina: 63,68%</span>
                 </div>
                 <span class="w-3 h-10 rounded-full bg-amber-500"></span>
               </div>
@@ -843,7 +874,7 @@
                   <thead>
                     <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50/60 dark:bg-slate-800/40">
                       <th class="py-3 px-4">Pos.</th>
-                      <th class="py-3 px-4">Unidade / Equipe (INE — Bairro)</th>
+                      <th class="py-3 px-4">Equipe / Unidade Básica de Saúde (UBS)</th>
                       <th class="py-3 px-4">CNES Prédio</th>
                       <th class="py-3 px-4 text-right">Total Geral no Mês</th>
                       <th class="py-3 px-4 text-right">Demanda Programada</th>
@@ -858,6 +889,78 @@
               </div>
             </div>
 
+          </div>
+
+          <!-- ==========================================
+               BLOCO DE AUDITORIA: PLANILHA SINCRONIZADA (GOOGLE SHEETS)
+               ========================================== -->
+          <div id="aps-audit-sheet-section" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 id="aps-audit-title" class="text-sm font-semibold text-slate-900 dark:text-white">
+                      Planilha Auditável da Base Sincronizada — C1 Mais Acesso (Julho/2026)
+                    </h3>
+                    <span id="aps-audit-tab-badge" class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                      Aba: APS_C1_MaisAcesso
+                    </span>
+                  </div>
+                  <p id="aps-audit-sync-status" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Espelho direto dos dados da Planilha Google para conferência e auditoria pública. Clique em qualquer linha para focar a equipe acima.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="syncAllFromGoogleSheets(false)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition shadow-xs">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    Sincronizar Agora
+                  </button>
+                  <a id="aps-audit-open-sheets" href="https://docs.google.com/spreadsheets/d/1sStxMAe37762VnU_wjDsH5D1o0bP_5Rm069vkHlUpC0/edit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/60 dark:hover:bg-sky-900/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 flex items-center gap-1.5 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    Abrir no Google Sheets
+                  </a>
+                  <button id="aps-btn-toggle-embed" onclick="toggleEmbeddedGoogleSheet()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                    <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                    Visualizar Google Sheets Incorporado
+                  </button>
+                  <button onclick="exportApsAuditCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    Exportar CSV desta Aba
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filtros da Planilha Auditável -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="relative w-full sm:w-80">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="aps-audit-search" type="text" oninput="renderApsAuditTable()" placeholder="Filtrar por equipe, nome da UBS ou CNES..." class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+                  <input id="aps-audit-all-months" type="checkbox" onchange="renderApsAuditTable()" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+                  <span>Mostrar todas as competências (histórico multi-mês/ano)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Container Opcional do Google Sheets Incorporado (Lazy-Loaded) -->
+            <div id="aps-embedded-sheet-wrap" class="hidden border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 px-1">
+                <span>Visualização ao vivo incorporada do Google Sheets (para editar ou copiar linhas, use "Abrir no Google Sheets")</span>
+                <button onclick="toggleEmbeddedGoogleSheet()" class="text-sky-600 dark:text-sky-400 font-semibold hover:underline">Ocultar painel incorporado</button>
+              </div>
+              <iframe id="aps-embedded-sheet-iframe" title="Planilha Oficial Google Sheets — Sala de Situação Planaltina/GO" class="w-full h-[520px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white"></iframe>
+            </div>
+
+            <!-- Tabela Espelho Completa -->
+            <div class="overflow-x-auto max-h-[540px]">
+              <table id="aps-audit-table" class="w-full text-left border-collapse">
+                <thead id="aps-audit-thead" class="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700"></thead>
+                <tbody id="aps-audit-tbody" class="divide-y divide-slate-200/60 dark:divide-slate-800 text-xs"></tbody>
+                <tfoot id="aps-audit-tfoot" class="bg-slate-50 dark:bg-slate-800/80 border-t-2 border-slate-300 dark:border-slate-700 text-xs font-bold"></tfoot>
+              </table>
+            </div>
           </div>
 
         </section>
@@ -926,7 +1029,7 @@
         <div class="p-3.5 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Perfil Demográfico e Estrutural do Município</span>
           <p class="font-mono text-xs font-bold text-slate-900 dark:text-white">
-            IBGE 521760: 105.031 hab (Porte 4 • IVS 2 • IED Estrato 3)
+            IBGE 521760: 105.031 hab (Censo 2022) • 113.950 hab (Est. IBGE 2026) • Porte 4 • IVS 2 • IED Estrato 3
           </p>
           <p class="text-[11px] text-slate-600 dark:text-slate-300">
             Rede de Atenção Primária composta por 25 Equipes de Saúde da Família (eSF) distribuídas em 22 Unidades Básicas de Saúde (UBS). Parâmetro de cadastro por eSF (Portaria GM/MS Nº 3.493/2024): 3.000 pessoas (Teto: 4.500).
@@ -988,11 +1091,16 @@
 
       <div class="space-y-3 text-xs">
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-          Para o <strong>PQA-VS</strong>, use os códigos <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">sim, sinasc, cnes, pni, sisagua, dnci, malaria, arboviroses, hanseniase, tuberculose, sifilis, aids, trabalhador, violencia</code>.
+          Para o <strong>PQA-VS</strong> (aba <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">Página1</code>), use os códigos <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">sim, sinasc, cnes, pni, sisagua, dnci, malaria, arboviroses, hanseniase, tuberculose, sifilis, aids, trabalhador, violencia</code>. Para a <strong>APS</strong>, o sistema lê as abas <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">APS_Cadastro_UBS</code> e <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">APS_C1..C7</code> pelo ID da Planilha Google abaixo.
         </p>
 
         <div>
-          <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">URL Pública CSV do Google Sheets (PQA-VS)</label>
+          <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">ID da Planilha Google Oficial (PQA-VS + Abas APS)</label>
+          <input id="sheets-spreadsheet-id" type="text" value="1sStxMAe37762VnU_wjDsH5D1o0bP_5Rm069vkHlUpC0" placeholder="ID da planilha (entre /d/ e /edit)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">URL Pública CSV do Google Sheets (PQA-VS — Opcional)</label>
           <input id="sheets-csv-url" type="url" value="https://docs.google.com/spreadsheets/d/e/2PACX-1vTiqKgbt7hub-wVn2Az-ggYdMZP8I4qzXxtBI_SNKfZbq5BcfV2V-EvLiNAiQszOkHbO2GCzczzeRv5/pub?output=csv" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
@@ -1010,7 +1118,7 @@
 
           <div class="flex items-center gap-2">
             <button onclick="closeSheetsModal()" class="px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Cancelar</button>
-            <button onclick="connectGoogleSheets()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Sincronizar Dados</button>
+            <button onclick="syncAllFromGoogleSheets(false)" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Sincronizar Tudo (PQA-VS + APS)</button>
           </div>
         </div>
       </div>
@@ -1180,38 +1288,34 @@
     };
 
     // =========================================================================
-    // 2. BASE DE DADOS DAS 25 EQUIPES ATIVAS DA APS DE PLANALTINA/GO
-    // (Com Dados Reais de Gestação e Puerpério atualizados)
+    // 2. BASE DE DADOS DA APS (25 eSF EM 22 UBS) + SINCRONIZADOR GOOGLE SHEETS
     // =========================================================================
-    const APS_RAW_TEAMS = [
-      { id: 'ESF 01', cnes: '2440253', ine: '465038', ubs: 'UNIDADE BASICA DE SAUDE ESF 01 QD 03 S OESTE', bairro: 'Qd 03 Setor Oeste', prog: 83, esp: 574, scoreMaisAcesso: 14.46, scoreInfantil: 14.29, totalCriancas: 119, pontosInfantil: 1700, infantilPraticas: [46, 15, 4, 11, 9], scoreGestantes: 35.55, totalGestantes: 55, gestPraticas: [47, 29, 11, 22, 19, 17, 16, 13, 25, 5, 8] },
-      { id: 'ESF 02', cnes: '2438585', ine: '464902', ubs: 'UNIDADE BASICA DE SAUDE ESF 02 QD 04 SETOR SUL', bairro: 'Qd 04 Setor Sul', prog: 160, esp: 440, scoreMaisAcesso: 36.36, scoreInfantil: 21.26, totalCriancas: 127, pontosInfantil: 2700, infantilPraticas: [67, 16, 7, 20, 25], scoreGestantes: 37.63, totalGestantes: 63, gestPraticas: [49, 38, 4, 26, 25, 26, 21, 11, 17, 8, 33] },
-      { id: 'ESF 03', cnes: '2438666', ine: '464996', ubs: 'UNIDADE BASICA DE SAUDE ESF 03 QD 04 LESTE', bairro: 'Qd 04 Leste', prog: 314, esp: 419, scoreMaisAcesso: 74.94, scoreInfantil: 30.17, totalCriancas: 120, pontosInfantil: 3620, infantilPraticas: [80, 27, 34, 12, 28], scoreGestantes: 50.64, totalGestantes: 36, gestPraticas: [32, 22, 6, 30, 16, 17, 15, 13, 9, 14, 25] },
-      { id: 'ESF 04', cnes: '2438631', ine: '464953', ubs: 'UNIDADE BASICA DE SAUDE ESF 04 E ESF 19 QD 02 LESTE', bairro: 'Qd 02 Leste', prog: 333, esp: 573, scoreMaisAcesso: 58.12, scoreInfantil: 28.24, totalCriancas: 51, pontosInfantil: 1440, infantilPraticas: [26, 10, 15, 11, 10], scoreGestantes: 44.15, totalGestantes: 20, gestPraticas: [19, 13, 2, 9, 10, 10, 6, 2, 9, 8, 8] },
-      { id: 'ESF 05', cnes: '2438615', ine: '464937', ubs: 'UNIDADE BASICA DE SAUDE ESF 05 QD 13 NORTE', bairro: 'Qd 13 Norte', prog: 81, esp: 457, scoreMaisAcesso: 17.72, scoreInfantil: 16.39, totalCriancas: 72, pontosInfantil: 1180, infantilPraticas: [32, 10, 7, 4, 6], scoreGestantes: 37.61, totalGestantes: 31, gestPraticas: [23, 16, 5, 16, 11, 11, 8, 7, 7, 6, 17] },
-      { id: 'ESF 07', cnes: '2438607', ine: '464929', ubs: 'UNIDADE BASICA DE SAUDE 02 NORTE', bairro: 'UBS 02 Norte', prog: 173, esp: 622, scoreMaisAcesso: 27.81, scoreInfantil: 18.99, totalCriancas: 79, pontosInfantil: 1500, infantilPraticas: [40, 5, 1, 21, 8], scoreGestantes: 30.53, totalGestantes: 45, gestPraticas: [33, 14, 3, 18, 16, 16, 13, 6, 12, 1, 17] },
-      { id: 'ESF 08', cnes: '2438682', ine: '465011', ubs: 'UNIDADE BASICA DE SAUDE ESF 08 BAIRRO DOS IMIGRANTES', bairro: 'Bairro dos Imigrantes', prog: 168, esp: 455, scoreMaisAcesso: 36.92, scoreInfantil: 29.23, totalCriancas: 65, pontosInfantil: 1900, infantilPraticas: [41, 13, 13, 19, 9], scoreGestantes: 48.58, totalGestantes: 36, gestPraticas: [30, 26, 9, 20, 22, 20, 16, 12, 22, 7, 7] },
-      { id: 'ESF 09', cnes: '2437937', ine: '464864', ubs: 'UNIDADE BASICA DE SAUDE ESF 09 VILA MUTIRAO', bairro: 'Vila Mutirão', prog: 267, esp: 662, scoreMaisAcesso: 40.33, scoreInfantil: 16.84, totalCriancas: 38, pontosInfantil: 640, infantilPraticas: [14, 6, 2, 6, 4], scoreGestantes: 35.07, totalGestantes: 29, gestPraticas: [18, 18, 4, 7, 14, 14, 11, 6, 11, 2, 6] },
-      { id: 'ESF 10', cnes: '2438593', ine: '464910', ubs: 'UNIDADE BASICA DE SAUDE ESF 10 PARQUE ITAPUA I', bairro: 'Parque Itapuã I', prog: 422, esp: 548, scoreMaisAcesso: 77.01, scoreInfantil: 14.44, totalCriancas: 133, pontosInfantil: 1920, infantilPraticas: [65, 9, 4, 8, 10], scoreGestantes: 39.03, totalGestantes: 64, gestPraticas: [50, 35, 11, 25, 27, 22, 16, 18, 17, 19, 32] },
-      { id: 'ESF 11', cnes: '2437562', ine: '464848', ubs: 'UNIDADE BASICA DE SAUDE ESF 11 E ESF 18 JARDIM PAQUETA', bairro: 'Jardim Paquetá', prog: 92, esp: 242, scoreMaisAcesso: 38.02, scoreInfantil: 22.33, totalCriancas: 86, pontosInfantil: 1920, infantilPraticas: [51, 4, 1, 28, 12], scoreGestantes: 29.35, totalGestantes: 37, gestPraticas: [24, 16, 2, 20, 12, 10, 5, 5, 17, 2, 5] },
-      { id: 'ESF 12', cnes: '2438674', ine: '465003', ubs: 'UNIDADE BASICA DE SAUDE ESF 12 BRASILINHA 17', bairro: 'Brasilinha Qd 17', prog: 188, esp: 566, scoreMaisAcesso: 33.22, scoreInfantil: 18.46, totalCriancas: 26, pontosInfantil: 480, infantilPraticas: [14, 4, 3, 2, 1], scoreGestantes: 41.56, totalGestantes: 9, gestPraticas: [5, 5, 3, 3, 4, 4, 4, 3, 2, 4, 4] },
-      { id: 'ESF 13', cnes: '2438658', ine: '464988', ubs: 'UNIDADE BASICA DE SAUDE ESF 13 QD 08 SETOR LESTE', bairro: 'Qd 08 Setor Leste', prog: 224, esp: 665, scoreMaisAcesso: 33.68, scoreInfantil: 20.86, totalCriancas: 70, pontosInfantil: 1460, infantilPraticas: [41, 11, 6, 6, 9], scoreGestantes: 50.49, totalGestantes: 41, gestPraticas: [36, 22, 8, 16, 24, 22, 21, 10, 14, 18, 35] },
-      { id: 'ESF 14', cnes: '2437546', ine: '464821', ubs: 'UNIDADE BASICA DE SAUDE ESF 14 SAO GABRIEL', bairro: 'São Gabriel', prog: 114, esp: 628, scoreMaisAcesso: 18.15, scoreInfantil: 7.14, totalCriancas: 14, pontosInfantil: 100, infantilPraticas: [5, 0, 0, 0, 0], scoreGestantes: 40.94, totalGestantes: 16, gestPraticas: [16, 8, 0, 7, 8, 8, 7, 4, 0, 1, 12] },
-      { id: 'ESF 15', cnes: '2361493', ine: '464880', ubs: 'UNIDADE BASICA DE SAUDE ESF 15', bairro: 'Setor Central / ESF 15', prog: 118, esp: 291, scoreMaisAcesso: 40.55, scoreInfantil: 14.00, totalCriancas: 20, pontosInfantil: 280, infantilPraticas: [7, 4, 0, 0, 3], scoreGestantes: 26.17, totalGestantes: 18, gestPraticas: [12, 7, 1, 7, 7, 3, 5, 1, 0, 3, 5] },
-      { id: 'ESF 16', cnes: '2438240', ine: '464872', ubs: 'UNIDADE BASICA DE SAUDE ESF 16 BARROLANDIA', bairro: 'Barrolândia', prog: 175, esp: 453, scoreMaisAcesso: 38.63, scoreInfantil: 18.08, totalCriancas: 52, pontosInfantil: 940, infantilPraticas: [28, 7, 2, 4, 6], scoreGestantes: 40.86, totalGestantes: 49, gestPraticas: [40, 25, 4, 22, 26, 23, 20, 13, 6, 16, 23] },
-      { id: 'ESF 18', cnes: '2437562', ine: '464856', ubs: 'UNIDADE BASICA DE SAUDE ESF 11 E ESF 18 JARDIM PAQUETA', bairro: 'Jardim Paquetá', prog: 161, esp: 383, scoreMaisAcesso: 42.04, scoreInfantil: 17.56, totalCriancas: 90, pontosInfantil: 1580, infantilPraticas: [56, 8, 6, 5, 4], scoreGestantes: 37.98, totalGestantes: 51, gestPraticas: [38, 22, 5, 36, 20, 20, 16, 13, 7, 16, 18] },
-      { id: 'ESF 19', cnes: '2438631', ine: '464961', ubs: 'UNIDADE BASICA DE SAUDE ESF 04 E ESF 19 QD 02 LESTE', bairro: 'Qd 02 Leste', prog: 155, esp: 297, scoreMaisAcesso: 52.19, scoreInfantil: 27.50, totalCriancas: 64, pontosInfantil: 1760, infantilPraticas: [42, 5, 5, 27, 9], scoreGestantes: 43.36, totalGestantes: 25, gestPraticas: [22, 14, 3, 13, 10, 10, 10, 4, 12, 4, 16] },
-      { id: 'ESF 20', cnes: '2885808', ine: '464899', ubs: 'UNIDADE BASICA DE SAUDE ESF 20', bairro: 'Unidade ESF 20', prog: 51, esp: 635, scoreMaisAcesso: 8.03, scoreInfantil: 23.55, totalCriancas: 62, pontosInfantil: 1460, infantilPraticas: [35, 5, 7, 20, 6], scoreGestantes: 39.33, totalGestantes: 36, gestPraticas: [30, 18, 4, 3, 15, 13, 11, 9, 13, 14, 24] },
-      { id: 'ESF 21', cnes: '5065917', ine: '465070', ubs: 'UNIDADE BASICA DE SAUDE ESF 21 BAIRRO SAO JOSE', bairro: 'Bairro São José', prog: 270, esp: 552, scoreMaisAcesso: 48.91, scoreInfantil: 21.99, totalCriancas: 141, pontosInfantil: 3100, infantilPraticas: [75, 14, 10, 37, 19], scoreGestantes: 39.73, totalGestantes: 67, gestPraticas: [52, 36, 7, 23, 24, 24, 16, 13, 29, 20, 46] },
-      { id: 'ESF 22', cnes: '2438607', ine: '465119', ubs: 'UNIDADE BASICA DE SAUDE 02 NORTE', bairro: 'UBS 02 Norte', prog: 51, esp: 462, scoreMaisAcesso: 11.04, scoreInfantil: 18.11, totalCriancas: 53, pontosInfantil: 960, infantilPraticas: [33, 5, 1, 7, 2], scoreGestantes: 40.45, totalGestantes: 33, gestPraticas: [30, 10, 3, 22, 13, 14, 14, 8, 14, 0, 17] },
-      { id: 'ESF 23', cnes: '5442397', ine: '465089', ubs: 'UNIDADE BASICA DE SAUDE ESF 23 LAGOA FORMOSA', bairro: 'Lagoa Formosa', prog: 168, esp: 531, scoreMaisAcesso: 31.64, scoreInfantil: 25.00, totalCriancas: 48, pontosInfantil: 1200, infantilPraticas: [26, 4, 3, 22, 5], scoreGestantes: 36.13, totalGestantes: 24, gestPraticas: [21, 11, 2, 7, 12, 8, 8, 2, 9, 5, 9] },
-      { id: 'ESF 25', cnes: '7116926', ine: '465100', ubs: 'UNIDADE BASICA DE SAUDE ESF 25 QD 19 NORTE', bairro: 'Qd 19 Norte', prog: 180, esp: 526, scoreMaisAcesso: 34.22, scoreInfantil: 16.92, totalCriancas: 26, pontosInfantil: 440, infantilPraticas: [14, 2, 0, 1, 5], scoreGestantes: 34.84, totalGestantes: 32, gestPraticas: [26, 16, 2, 21, 11, 9, 10, 5, 8, 9, 4] },
-      { id: 'ESF 26', cnes: '7157355', ine: '465135', ubs: 'UNIDADE BASICA DE SAUDE ESF 26 QD 08 SETOR NORTE', bairro: 'Qd 08 Setor Norte', prog: 46, esp: 218, scoreMaisAcesso: 21.10, scoreInfantil: 20.00, totalCriancas: 51, pontosInfantil: 1020, infantilPraticas: [21, 9, 1, 12, 8], scoreGestantes: 35.59, totalGestantes: 29, gestPraticas: [24, 12, 3, 18, 13, 12, 9, 3, 9, 0, 9] },
-      { id: 'ESF 27', cnes: '7570104', ine: '1552651', ubs: 'UNIDADE BASICA DE SAUDE ESF 27 CORREGO RICO', bairro: 'Córrego Rico (Rural)', prog: 41, esp: 168, scoreMaisAcesso: 24.40, scoreInfantil: 23.53, totalCriancas: 17, pontosInfantil: 400, infantilPraticas: [10, 1, 2, 7, 0], scoreGestantes: 51.89, totalGestantes: 9, gestPraticas: [8, 7, 3, 6, 4, 4, 5, 3, 6, 2, 3] },
-      { id: 'ESF 28', cnes: '9019170', ine: '1609661', ubs: 'UNIDADE BASICA DE SAUDE ESF 28 NORTE', bairro: 'Setor Norte / ESF 28', prog: 225, esp: 465, scoreMaisAcesso: 48.39, scoreInfantil: 17.82, totalCriancas: 55, pontosInfantil: 980, infantilPraticas: [20, 4, 7, 9, 9], scoreGestantes: 37.44, totalGestantes: 16, gestPraticas: [14, 10, 1, 10, 8, 7, 5, 1, 3, 3, 3] }
-    ];
+    const DEFAULT_SPREADSHEET_ID = "1sStxMAe37762VnU_wjDsH5D1o0bP_5Rm069vkHlUpC0";
 
-    // Os 5 Rótulos Oficiais do C2 — Cuidado no Desenvolvimento Infantil (20 pts cada)
+    let APS_CATALOG = [{"id":"ESF 01","ine":"0000465038","cnes":"2440253","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 01 QD 03 S OESTE","bairro":"Setor Oeste","status":"ATIVA","nomeUbs":"UBS 01 • Setor Oeste"},{"id":"ESF 02","ine":"0000464902","cnes":"2438585","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 02 QD 04 SETOR SUL","bairro":"Setor Sul","status":"ATIVA","nomeUbs":"UBS 02 • Setor Sul"},{"id":"ESF 03","ine":"0000464996","cnes":"2438666","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 03 QD 04 LESTE","bairro":"Setor Leste","status":"ATIVA","nomeUbs":"UBS 03 • Setor Leste"},{"id":"ESF 04","ine":"0000464953","cnes":"2438631","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 04 E ESF 19 QD 02 LESTE","bairro":"Setor Leste","status":"ATIVA","nomeUbs":"UBS 04/19 • Setor Leste"},{"id":"ESF 05","ine":"0000464937","cnes":"2438615","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 05 QD 13 NORTE","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 05 • Setor Norte"},{"id":"ESF 07","ine":"0000464929","cnes":"2438607","nomeOficial":"UNIDADE BASICA DE SAUDE 02 NORTE","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 02 Norte"},{"id":"ESF 08","ine":"0000465011","cnes":"2438682","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 08 BAIRRO DOS IMIGRANTES","bairro":"Bairro dos Imigrantes","status":"ATIVA","nomeUbs":"UBS 08 • Bairro dos Imigrantes"},{"id":"ESF 09","ine":"0000464864","cnes":"2437937","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 09 VILA MUTIRAO","bairro":"Vila Mutirão","status":"ATIVA","nomeUbs":"UBS 09 • Vila Mutirão"},{"id":"ESF 10","ine":"0000464910","cnes":"2438593","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 10 PARQUE ITAPUA I","bairro":"Parque Itapuã I","status":"ATIVA","nomeUbs":"UBS 10 • Parque Itapuã I"},{"id":"ESF 11","ine":"0000464848","cnes":"2437562","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 11 E ESF 18 JARDIM PAQUETA","bairro":"Jardim Paquetá","status":"ATIVA","nomeUbs":"UBS 11/18 • Jardim Paquetá"},{"id":"ESF 12","ine":"0000465003","cnes":"2438674","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 12 BRASILINHA 17","bairro":"Brasilinha 17","status":"ATIVA","nomeUbs":"UBS 12 • Brasilinha 17"},{"id":"ESF 13","ine":"0000464988","cnes":"2438658","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 13 QD 08 SETOR LESTE","bairro":"Setor Leste","status":"ATIVA","nomeUbs":"UBS 13 • Setor Leste"},{"id":"ESF 14","ine":"0000464821","cnes":"2437546","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 14 SAO GABRIEL","bairro":"São Gabriel","status":"ATIVA","nomeUbs":"UBS 14 • São Gabriel"},{"id":"ESF 15","ine":"0000464880","cnes":"2361493","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 15","bairro":"Setor Oeste","status":"ATIVA","nomeUbs":"UBS 15 • Setor Oeste"},{"id":"ESF 16","ine":"0000464872","cnes":"2438240","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 16 BARROLANDIA","bairro":"Barrolândia","status":"ATIVA","nomeUbs":"UBS 16 • Barrolândia"},{"id":"ESF 18","ine":"0000464856","cnes":"2437562","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 11 E ESF 18 JARDIM PAQUETA","bairro":"Jardim Paquetá","status":"ATIVA","nomeUbs":"UBS 11/18 • Jardim Paquetá"},{"id":"ESF 19","ine":"0000464961","cnes":"2438631","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 04 E ESF 19 QD 02 LESTE","bairro":"Setor Leste","status":"ATIVA","nomeUbs":"UBS 04/19 • Setor Leste"},{"id":"ESF 20","ine":"0000464899","cnes":"2885808","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 20","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 20 • Setor Norte"},{"id":"ESF 21","ine":"0000465070","cnes":"5065917","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 21 BAIRRO SAO JOSE","bairro":"Bairro São José","status":"ATIVA","nomeUbs":"UBS 21 • Bairro São José"},{"id":"ESF 22","ine":"0000465119","cnes":"2438607","nomeOficial":"UNIDADE BASICA DE SAUDE 02 NORTE","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 02 Norte"},{"id":"ESF 23","ine":"0000465089","cnes":"5442397","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 23 LAGOA FORMOSA","bairro":"Lagoa Formosa","status":"ATIVA","nomeUbs":"UBS 23 • Lagoa Formosa"},{"id":"ESF 25","ine":"0000465100","cnes":"7116926","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 25 QD 19 NORTE","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 25 • Setor Norte"},{"id":"ESF 26","ine":"0000465135","cnes":"7157355","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 26 QD 08 SETOR NORTE","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 26 • Setor Norte"},{"id":"ESF 27","ine":"0001552651","cnes":"7570104","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 27 CORREGO RICO","bairro":"Córrego Rico (Rural)","status":"ATIVA","nomeUbs":"UBS 27 • Córrego Rico"},{"id":"ESF 28","ine":"0001609661","cnes":"9019170","nomeOficial":"UNIDADE BASICA DE SAUDE ESF 28 NORTE","bairro":"Setor Norte","status":"ATIVA","nomeUbs":"UBS 28 • Setor Norte"}];
+
+    // Base embarcada multi-competência (Julho/2026 com dados reais C1, C2, C3, C5, C6 e C7)
+    // Atualizada automaticamente ao vivo pelas abas APS_C1..APS_C7 do Google Sheets
+    let APS_STORE = {"2026-07":{"mais_acesso":{"ESF 01":{"prog":83,"total":574,"esp":491,"score":14.46},"ESF 02":{"prog":160,"total":440,"esp":280,"score":36.36},"ESF 03":{"prog":314,"total":419,"esp":105,"score":74.94},"ESF 04":{"prog":333,"total":573,"esp":240,"score":58.12},"ESF 05":{"prog":81,"total":457,"esp":376,"score":17.72},"ESF 07":{"prog":173,"total":622,"esp":449,"score":27.81},"ESF 08":{"prog":168,"total":455,"esp":287,"score":36.92},"ESF 09":{"prog":267,"total":662,"esp":395,"score":40.33},"ESF 10":{"prog":422,"total":548,"esp":126,"score":77.01},"ESF 11":{"prog":92,"total":242,"esp":150,"score":38.02},"ESF 12":{"prog":188,"total":566,"esp":378,"score":33.22},"ESF 13":{"prog":224,"total":665,"esp":441,"score":33.68},"ESF 14":{"prog":114,"total":628,"esp":514,"score":18.15},"ESF 15":{"prog":118,"total":291,"esp":173,"score":40.55},"ESF 16":{"prog":175,"total":453,"esp":278,"score":38.63},"ESF 18":{"prog":161,"total":383,"esp":222,"score":42.04},"ESF 19":{"prog":155,"total":297,"esp":142,"score":52.19},"ESF 20":{"prog":51,"total":635,"esp":584,"score":8.03},"ESF 21":{"prog":270,"total":552,"esp":282,"score":48.91},"ESF 22":{"prog":51,"total":462,"esp":411,"score":11.04},"ESF 23":{"prog":168,"total":531,"esp":363,"score":31.64},"ESF 25":{"prog":180,"total":526,"esp":346,"score":34.22},"ESF 26":{"prog":46,"total":218,"esp":172,"score":21.1},"ESF 27":{"prog":41,"total":168,"esp":127,"score":24.4},"ESF 28":{"prog":225,"total":465,"esp":240,"score":48.39}},"infantil":{"ESF 01":{"praticas":[46,15,4,11,9],"pts":1700,"total":119,"score":14.29},"ESF 02":{"praticas":[67,16,7,20,25],"pts":2700,"total":127,"score":21.26},"ESF 03":{"praticas":[80,27,34,12,28],"pts":3620,"total":120,"score":30.17},"ESF 04":{"praticas":[26,10,15,11,10],"pts":1440,"total":51,"score":28.24},"ESF 05":{"praticas":[32,10,7,4,6],"pts":1180,"total":72,"score":16.39},"ESF 07":{"praticas":[40,5,1,21,8],"pts":1500,"total":79,"score":18.99},"ESF 08":{"praticas":[41,13,13,19,9],"pts":1900,"total":65,"score":29.23},"ESF 09":{"praticas":[14,6,2,6,4],"pts":640,"total":38,"score":16.84},"ESF 10":{"praticas":[65,9,4,8,10],"pts":1920,"total":133,"score":14.44},"ESF 11":{"praticas":[51,4,1,28,12],"pts":1920,"total":86,"score":22.33},"ESF 12":{"praticas":[14,4,3,2,1],"pts":480,"total":26,"score":18.46},"ESF 13":{"praticas":[41,11,6,6,9],"pts":1460,"total":70,"score":20.86},"ESF 14":{"praticas":[5,0,0,0,0],"pts":100,"total":14,"score":7.14},"ESF 15":{"praticas":[7,4,0,0,3],"pts":280,"total":20,"score":14},"ESF 16":{"praticas":[28,7,2,4,6],"pts":940,"total":52,"score":18.08},"ESF 18":{"praticas":[56,8,6,5,4],"pts":1580,"total":90,"score":17.56},"ESF 19":{"praticas":[42,5,5,27,9],"pts":1760,"total":64,"score":27.5},"ESF 20":{"praticas":[35,5,7,20,6],"pts":1460,"total":62,"score":23.55},"ESF 21":{"praticas":[75,14,10,37,19],"pts":3100,"total":141,"score":21.99},"ESF 22":{"praticas":[33,5,1,7,2],"pts":960,"total":53,"score":18.11},"ESF 23":{"praticas":[26,4,3,22,5],"pts":1200,"total":48,"score":25},"ESF 25":{"praticas":[14,2,0,1,5],"pts":440,"total":26,"score":16.92},"ESF 26":{"praticas":[21,9,1,12,8],"pts":1020,"total":51,"score":20},"ESF 27":{"praticas":[10,1,2,7,0],"pts":400,"total":17,"score":23.53},"ESF 28":{"praticas":[20,4,7,9,9],"pts":980,"total":55,"score":17.82}},"gestacao":{"ESF 01":{"praticas":[47,16,19,17,25,29,8,5,13,11,22],"pts":1955,"total":55,"score":35.55},"ESF 02":{"praticas":[49,21,25,26,17,38,33,8,11,4,26],"pts":2371,"total":63,"score":37.63},"ESF 03":{"praticas":[32,15,16,17,9,22,25,14,13,6,30],"pts":1823,"total":36,"score":50.64},"ESF 04":{"praticas":[19,6,10,10,9,13,8,8,2,2,9],"pts":883,"total":20,"score":44.15},"ESF 05":{"praticas":[23,8,11,11,7,16,17,6,7,5,16],"pts":1166,"total":31,"score":37.61},"ESF 07":{"praticas":[33,13,16,16,12,14,17,1,6,3,18],"pts":1374,"total":45,"score":30.53},"ESF 08":{"praticas":[30,16,22,20,22,26,7,7,12,9,20],"pts":1749,"total":36,"score":48.58},"ESF 09":{"praticas":[18,11,14,14,11,18,6,2,6,4,7],"pts":1017,"total":29,"score":35.07},"ESF 10":{"praticas":[50,16,27,22,17,35,32,19,18,11,25],"pts":2498,"total":64,"score":39.03},"ESF 11":{"praticas":[24,5,12,10,17,16,5,2,5,2,20],"pts":1086,"total":37,"score":29.35},"ESF 12":{"praticas":[5,4,4,4,2,5,4,4,3,3,3],"pts":374,"total":9,"score":41.56},"ESF 13":{"praticas":[36,21,24,22,14,22,35,18,10,8,16],"pts":2070,"total":41,"score":50.49},"ESF 14":{"praticas":[16,7,8,8,0,8,12,1,4,0,7],"pts":655,"total":16,"score":40.94},"ESF 15":{"praticas":[12,5,7,3,0,7,5,3,1,1,7],"pts":471,"total":18,"score":26.17},"ESF 16":{"praticas":[40,20,26,23,6,25,23,16,13,4,22],"pts":2002,"total":49,"score":40.86},"ESF 18":{"praticas":[38,16,20,20,7,22,18,16,13,5,36],"pts":1937,"total":51,"score":37.98},"ESF 19":{"praticas":[22,10,10,10,12,14,16,4,4,3,13],"pts":1084,"total":25,"score":43.36},"ESF 20":{"praticas":[30,11,15,13,13,18,24,14,9,4,3],"pts":1416,"total":36,"score":39.33},"ESF 21":{"praticas":[52,16,24,24,29,36,46,20,13,7,23],"pts":2662,"total":67,"score":39.73},"ESF 22":{"praticas":[30,14,13,14,14,10,17,0,8,3,22],"pts":1335,"total":33,"score":40.45},"ESF 23":{"praticas":[21,8,12,8,9,11,9,5,2,2,7],"pts":867,"total":24,"score":36.13},"ESF 25":{"praticas":[26,10,11,9,8,16,4,9,5,2,21],"pts":1115,"total":32,"score":34.84},"ESF 26":{"praticas":[24,9,13,12,9,12,9,0,3,3,18],"pts":1032,"total":29,"score":35.59},"ESF 27":{"praticas":[8,5,4,4,6,7,3,2,3,3,6],"pts":467,"total":9,"score":51.89},"ESF 28":{"praticas":[14,5,8,7,3,10,3,3,1,1,10],"pts":599,"total":16,"score":37.44}},"diabetes":{},"hipertensao":{"ESF 01":{"praticas":[281,261,359,426],"pts":33175,"total":511,"score":64.92},"ESF 02":{"praticas":[406,335,431,521],"pts":42325,"total":629,"score":67.29},"ESF 03":{"praticas":[309,277,351,331],"pts":31700,"total":436,"score":72.71},"ESF 04":{"praticas":[293,317,382,395],"pts":34675,"total":416,"score":83.35},"ESF 05":{"praticas":[156,162,186,191],"pts":17375,"total":239,"score":72.7},"ESF 07":{"praticas":[338,372,406,470],"pts":39650,"total":550,"score":72.09},"ESF 08":{"praticas":[172,178,200,220],"pts":19250,"total":245,"score":78.57},"ESF 09":{"praticas":[181,171,189,179],"pts":18000,"total":225,"score":80},"ESF 10":{"praticas":[205,170,242,328],"pts":23625,"total":378,"score":62.5},"ESF 11":{"praticas":[211,190,257,331],"pts":24725,"total":359,"score":68.87},"ESF 12":{"praticas":[156,134,157,167],"pts":15350,"total":198,"score":77.53},"ESF 13":{"praticas":[277,240,364,299],"pts":29500,"total":425,"score":69.41},"ESF 14":{"praticas":[32,32,33,17],"pts":2850,"total":36,"score":79.17},"ESF 15":{"praticas":[169,150,170,147],"pts":15900,"total":242,"score":65.7},"ESF 16":{"praticas":[146,124,183,165],"pts":15450,"total":210,"score":73.57},"ESF 18":{"praticas":[179,192,224,263],"pts":21450,"total":304,"score":70.56},"ESF 19":{"praticas":[214,244,306,382],"pts":28650,"total":415,"score":69.04},"ESF 20":{"praticas":[267,260,331,366],"pts":30600,"total":389,"score":78.66},"ESF 21":{"praticas":[323,318,370,420],"pts":35775,"total":469,"score":76.28},"ESF 22":{"praticas":[278,288,339,373],"pts":31950,"total":461,"score":69.31},"ESF 23":{"praticas":[294,376,367,365],"pts":35050,"total":423,"score":82.86},"ESF 25":{"praticas":[178,154,212,156],"pts":17500,"total":260,"score":67.31},"ESF 26":{"praticas":[207,201,252,259],"pts":22975,"total":316,"score":72.71},"ESF 27":{"praticas":[128,140,141,174],"pts":14575,"total":178,"score":81.88},"ESF 28":{"praticas":[190,215,240,226],"pts":21775,"total":288,"score":75.61}},"idoso":{"ESF 01":{"praticas":[259,166,384,190],"pts":24975,"total":449,"score":55.62},"ESF 02":{"praticas":[351,178,434,235],"pts":29950,"total":529,"score":56.62},"ESF 03":{"praticas":[245,186,249,141],"pts":20525,"total":318,"score":64.54},"ESF 04":{"praticas":[326,299,398,167],"pts":29750,"total":415,"score":71.69},"ESF 05":{"praticas":[159,104,189,78],"pts":13250,"total":226,"score":58.63},"ESF 07":{"praticas":[289,220,390,207],"pts":27650,"total":444,"score":62.27},"ESF 08":{"praticas":[138,112,160,87],"pts":12425,"total":179,"score":69.41},"ESF 09":{"praticas":[153,107,144,74],"pts":11950,"total":188,"score":63.56},"ESF 10":{"praticas":[200,126,296,136],"pts":18950,"total":334,"score":56.74},"ESF 11":{"praticas":[183,113,268,98],"pts":16550,"total":295,"score":56.1},"ESF 12":{"praticas":[132,85,145,80],"pts":11050,"total":173,"score":63.87},"ESF 13":{"praticas":[274,225,291,181],"pts":24275,"total":382,"score":63.55},"ESF 14":{"praticas":[18,16,9,7],"pts":1250,"total":21,"score":59.52},"ESF 15":{"praticas":[178,101,147,96],"pts":13050,"total":235,"score":55.53},"ESF 16":{"praticas":[95,67,114,51],"pts":8175,"total":137,"score":59.67},"ESF 18":{"praticas":[150,95,229,76],"pts":13750,"total":260,"score":52.88},"ESF 19":{"praticas":[264,193,402,206],"pts":26625,"total":450,"score":59.17},"ESF 20":{"praticas":[218,167,295,154],"pts":20850,"total":312,"score":66.83},"ESF 21":{"praticas":[257,149,361,127],"pts":22350,"total":406,"score":55.05},"ESF 22":{"praticas":[255,191,348,200],"pts":24850,"total":416,"score":59.74},"ESF 23":{"praticas":[292,280,456,126],"pts":28850,"total":496,"score":58.17},"ESF 25":{"praticas":[140,90,130,47],"pts":10175,"total":194,"score":52.45},"ESF 26":{"praticas":[222,172,272,140],"pts":20150,"total":324,"score":62.19},"ESF 27":{"praticas":[114,82,186,90],"pts":11800,"total":191,"score":61.78},"ESF 28":{"praticas":[164,134,180,123],"pts":15025,"total":225,"score":66.78}},"mulher":{"ESF 01":{"praticas":[{"num":275,"den":1280,"pts":4.3},{"num":152,"den":212,"pts":21.51},{"num":103,"den":1679,"pts":1.84},{"num":22,"den":404,"pts":1.09}],"score":28.74},"ESF 02":{"praticas":[{"num":408,"den":1318,"pts":6.19},{"num":158,"den":210,"pts":22.57},{"num":127,"den":1747,"pts":2.18},{"num":97,"den":472,"pts":4.11}],"score":35.05},"ESF 03":{"praticas":[{"num":605,"den":910,"pts":13.3},{"num":107,"den":143,"pts":22.45},{"num":232,"den":1209,"pts":5.76},{"num":170,"den":287,"pts":11.85}],"score":53.36},"ESF 04":{"praticas":[{"num":317,"den":756,"pts":8.39},{"num":77,"den":103,"pts":22.43},{"num":237,"den":992,"pts":7.17},{"num":139,"den":325,"pts":8.55}],"score":46.54},"ESF 05":{"praticas":[{"num":455,"den":658,"pts":13.83},{"num":71,"den":107,"pts":19.91},{"num":135,"den":877,"pts":4.62},{"num":44,"den":214,"pts":4.11}],"score":42.47},"ESF 07":{"praticas":[{"num":589,"den":933,"pts":12.63},{"num":106,"den":136,"pts":23.38},{"num":112,"den":1228,"pts":2.74},{"num":80,"den":350,"pts":4.57}],"score":43.32},"ESF 08":{"praticas":[{"num":370,"den":467,"pts":15.85},{"num":47,"den":60,"pts":23.5},{"num":83,"den":605,"pts":4.12},{"num":29,"den":159,"pts":3.65}],"score":47.12},"ESF 09":{"praticas":[{"num":268,"den":437,"pts":12.27},{"num":53,"den":69,"pts":23.04},{"num":63,"den":576,"pts":3.28},{"num":29,"den":143,"pts":4.06}],"score":42.65},"ESF 10":{"praticas":[{"num":482,"den":1113,"pts":8.66},{"num":123,"den":168,"pts":21.96},{"num":160,"den":1473,"pts":3.26},{"num":63,"den":298,"pts":4.23}],"score":38.11},"ESF 11":{"praticas":[{"num":380,"den":799,"pts":9.51},{"num":99,"den":155,"pts":19.16},{"num":63,"den":1098,"pts":1.72},{"num":69,"den":250,"pts":5.52}],"score":35.91},"ESF 12":{"praticas":[{"num":250,"den":344,"pts":14.53},{"num":30,"den":44,"pts":20.45},{"num":75,"den":436,"pts":5.16},{"num":32,"den":144,"pts":4.44}],"score":44.58},"ESF 13":{"praticas":[{"num":364,"den":694,"pts":10.49},{"num":59,"den":93,"pts":19.03},{"num":135,"den":927,"pts":4.37},{"num":60,"den":297,"pts":4.04}],"score":37.93},"ESF 14":{"praticas":[{"num":60,"den":99,"pts":12.12},{"num":8,"den":12,"pts":20},{"num":33,"den":137,"pts":7.23},{"num":7,"den":24,"pts":5.83}],"score":45.18},"ESF 15":{"praticas":[{"num":322,"den":474,"pts":13.59},{"num":43,"den":55,"pts":23.45},{"num":77,"den":610,"pts":3.79},{"num":51,"den":189,"pts":5.4}],"score":46.23},"ESF 16":{"praticas":[{"num":249,"den":475,"pts":10.48},{"num":56,"den":75,"pts":22.4},{"num":106,"den":655,"pts":4.85},{"num":52,"den":145,"pts":7.17}],"score":44.9},"ESF 18":{"praticas":[{"num":467,"den":812,"pts":11.5},{"num":74,"den":119,"pts":18.66},{"num":105,"den":1065,"pts":2.96},{"num":53,"den":273,"pts":3.88}],"score":37},"ESF 19":{"praticas":[{"num":540,"den":989,"pts":10.92},{"num":86,"den":131,"pts":19.69},{"num":96,"den":1287,"pts":2.24},{"num":164,"den":398,"pts":8.24}],"score":41.09},"ESF 20":{"praticas":[{"num":369,"den":948,"pts":7.78},{"num":134,"den":157,"pts":25.61},{"num":441,"den":1252,"pts":10.57},{"num":89,"den":297,"pts":5.99}],"score":49.95},"ESF 21":{"praticas":[{"num":545,"den":1071,"pts":10.18},{"num":151,"den":205,"pts":22.1},{"num":329,"den":1466,"pts":6.73},{"num":138,"den":352,"pts":7.84}],"score":46.85},"ESF 22":{"praticas":[{"num":427,"den":704,"pts":12.13},{"num":61,"den":71,"pts":25.77},{"num":103,"den":940,"pts":3.29},{"num":51,"den":303,"pts":3.37}],"score":44.56},"ESF 23":{"praticas":[{"num":157,"den":579,"pts":5.42},{"num":71,"den":91,"pts":23.41},{"num":118,"den":768,"pts":4.61},{"num":139,"den":330,"pts":8.42}],"score":41.86},"ESF 25":{"praticas":[{"num":351,"den":483,"pts":14.53},{"num":59,"den":85,"pts":20.82},{"num":67,"den":640,"pts":3.14},{"num":42,"den":175,"pts":4.8}],"score":43.29},"ESF 26":{"praticas":[{"num":347,"den":630,"pts":11.02},{"num":46,"den":78,"pts":17.69},{"num":91,"den":801,"pts":3.41},{"num":30,"den":248,"pts":2.42}],"score":34.54},"ESF 27":{"praticas":[{"num":74,"den":152,"pts":9.74},{"num":22,"den":30,"pts":22},{"num":50,"den":221,"pts":6.79},{"num":15,"den":82,"pts":3.66}],"score":42.19},"ESF 28":{"praticas":[{"num":357,"den":593,"pts":12.04},{"num":54,"den":73,"pts":22.19},{"num":74,"den":783,"pts":2.84},{"num":65,"den":201,"pts":6.47}],"score":43.54}}}};
+
+    let apsSyncState = {
+      liveSynced: false,
+      lastSyncText: 'Base local embarcada (Julho/2026). Aguardando sincronização com Google Sheets...',
+      tabsSynced: []
+    };
+
+    const APS_TAB_BY_AXIS = {
+      mais_acesso: 'APS_C1_MaisAcesso',
+      infantil: 'APS_C2_Infantil',
+      gestacao: 'APS_C3_Gestacao',
+      diabetes: 'APS_C4_Diabetes',
+      hipertensao: 'APS_C5_Hipertensao',
+      idoso: 'APS_C6_Idoso',
+      mulher: 'APS_C7_Mulher_Cancer',
+      bucal_emulti: null
+    };
+
+    // Rótulos Oficiais de Boas Práticas por Componente (Portaria GM/MS Nº 3.493/2024)
     const LABELS_INFANTIL_5 = [
       '1ª consulta presencial até o 30º dia de vida',
       'Pelo menos 9 consultas (presenciais/remotas) até 2 anos',
@@ -1220,25 +1324,55 @@
       'Vacinação completa (Penta, VIP, Pneumo 10v e Tríplice Viral)'
     ];
 
-    // Os 11 Rótulos Completos do C3 — Cuidado na Gestação e Puerpério
+    // Ordem oficial do relatório SIAPS (colunas G a Q de COMPONETE GESTANTE E PUORPERIO)
     const LABELS_GESTANTES_11 = [
       '1ª consulta até a 12ª semana',
-      'Vacina dTpa a partir da 20ª semana',
-      'Visita de ACS no puerpério',
-      'Atividade de saúde bucal',
+      'Pelo menos 7 consultas no pré-natal',
       'Pelo menos 7 aferições de PA',
       'Pelo menos 7 registros de peso e altura',
-      'Pelo menos 7 consultas no pré-natal',
-      'Consulta no puerpério',
       'Pelo menos 3 visitas de ACS no pré-natal',
+      'Vacina dTpa a partir da 20ª semana',
+      'Testes (Sífilis, HIV, Hep B/C) no 1º trimestre',
       'Testes (Sífilis, HIV) no 3º trimestre',
-      'Testes (Sífilis, HIV, Hep B/C) no 1º trimestre'
+      'Consulta no puerpério',
+      'Visita de ACS no puerpério',
+      'Atividade de saúde bucal'
     ];
 
-    // Metadados dos Eixos Temáticos da APS (Ordem Oficial C1 a C7)
+    const LABELS_DIABETES_6 = [
+      '≥ 01 Consulta presencial ou remota (Méd/Enf) nos últimos 6 meses',
+      '≥ 01 Registro de aferição de Pressão Arterial nos últimos 6 meses',
+      '≥ 01 Registro simultâneo de peso e altura nos últimos 12 meses',
+      '≥ 02 Visitas domiciliares de ACS (intervalo ≥ 30 dias) em 12 meses',
+      '≥ 01 Registro de Hemoglobina Glicada (HbA1c) nos últimos 12 meses',
+      '≥ 01 Registro de avaliação dos pés nos últimos 12 meses'
+    ];
+
+    const LABELS_HIPERTENSAO_4 = [
+      '≥ 01 Consulta presencial ou remota (Méd/Enf) nos últimos 6 meses',
+      '≥ 01 Registro de aferição de Pressão Arterial nos últimos 6 meses',
+      '≥ 01 Registro simultâneo de peso e altura nos últimos 12 meses',
+      '≥ 02 Visitas domiciliares de ACS (intervalo ≥ 30 dias) em 12 meses'
+    ];
+
+    const LABELS_IDOSO_4 = [
+      '≥ 01 Consulta presencial ou remota (Méd/Enf) nos últimos 12 meses',
+      '≥ 01 Registro simultâneo de peso e altura nos últimos 12 meses',
+      '≥ 02 Visitas domiciliares de ACS (intervalo ≥ 30 dias) em 12 meses',
+      '1 dose de vacina contra Influenza nos últimos 12 meses'
+    ];
+
+    const LABELS_MULHER_4 = [
+      { label: 'Exame citopatológico do colo do útero (25 a 64 anos)', peso: 20 },
+      { label: 'Vacinação contra HPV (Feminino 9 a 14 anos)', peso: 30 },
+      { label: 'Atendimento em Saúde Sexual e Reprodutiva (14 a 69 anos)', peso: 30 },
+      { label: 'Mamografia de rastreamento (50 a 69 anos)', peso: 20 }
+    ];
+
     const APS_EIXOS_META = {
       mais_acesso: {
         titulo: 'C1 — Mais Acesso à Atenção Primária',
+        curto: 'C1 — Mais Acesso à Atenção Primária',
         fonte: 'SIAPS / e-Gestor APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 50% a 70% | Bom > 30% a 50% | Suficiente > 10% a 30% | Regular ≤ 10% ou > 70%',
         formula: 'Numerador: Atendimentos de Demanda Programada. Denominador: Total de Atendimentos (Programada + Espontânea) × 100.',
@@ -1246,6 +1380,7 @@
       },
       infantil: {
         titulo: 'C2 — Cuidado no Desenvolvimento Infantil',
+        curto: 'C2 — Cuidado no Desenvolvimento Infantil',
         fonte: 'SIAPS / e-Gestor APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
         formula: 'Numerador: Somatório dos pontos das 5 boas práticas (20 pts cada) das crianças até 2 anos. Denominador: Total de crianças de até 2 anos vinculadas à equipe.',
@@ -1253,41 +1388,47 @@
       },
       gestacao: {
         titulo: 'C3 — Cuidado na Gestação e Puerpério',
+        curto: 'C3 — Cuidado na Gestação e Puerpério',
         fonte: 'SIAPS / e-Gestor APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
-        formula: 'Soma ponderada das 11 boas práticas do pré-natal e puerpério dividida pelo total de gestantes/puérperas vinculadas à equipe.',
+        formula: 'Soma ponderada das 11 boas práticas (10 pts na 1ª consulta ≤12 sem + 9 pts em cada uma das outras 10 práticas) dividida pelo total de gestantes/puérperas vinculadas.',
         desc: 'Monitora o pré-natal e o puerpério para reduzir a mortalidade materna e neonatal (consultas oportunas, exames de sífilis/HIV/hepatites, vacina dTpa, saúde bucal e puerpério).'
       },
       diabetes: {
         titulo: 'C4 — Cuidado da Pessoa com Diabetes',
+        curto: 'C4 — Cuidado da Pessoa com Diabetes',
         fonte: 'SIAPS / e-SUS APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
-        formula: 'Proporção de pessoas com diabetes com consulta, aferição de PA, peso/altura, visitas de ACS, Hemoglobina Glicada (HbA1c) e avaliação dos pés.',
-        desc: 'Acompanha o tratamento continuado de pacientes com Diabetes Mellitus e a prevenção de complicações micro e macrovasculares.'
+        formula: 'Soma ponderada das 6 boas práticas (Consulta 6m [20], PA 6m [15], Peso/Altura 12m [15], 2 Visitas ACS [20], HbA1c [15], Avaliação dos Pés [15]) dividida pelo total de pessoas com diabetes.',
+        desc: 'Acompanha o tratamento continuado de pessoas com Diabetes Mellitus e a prevenção de complicações micro e macrovasculares.'
       },
       hipertensao: {
         titulo: 'C5 — Cuidado da Pessoa com Hipertensão',
+        curto: 'C5 — Cuidado da Pessoa com Hipertensão',
         fonte: 'SIAPS / e-SUS APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
-        formula: 'Proporção de pessoas com hipertensão vinculadas à equipe com consulta, aferição de PA, antropometria e visitas domiciliares do ACS.',
+        formula: 'Somatório dos pontos das 4 boas práticas (25 pts cada: consulta 6m, aferição PA 6m, peso/altura 12m, 2 visitas ACS 12m) dividido pelo total de pessoas com hipertensão vinculadas.',
         desc: 'Monitora o acompanhamento longitudinal de pessoas com Hipertensão Arterial na Atenção Primária.'
       },
       idoso: {
         titulo: 'C6 — Cuidado da Pessoa Idosa',
+        curto: 'C6 — Cuidado da Pessoa Idosa',
         fonte: 'SIAPS / e-SUS APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
-        formula: 'Proporção de idosos (≥ 60 anos) acompanhados com consultas, antropometria, visitas domiciliares do ACS e vacinação contra Influenza.',
+        formula: 'Somatório dos pontos das 4 boas práticas (25 pts cada: consulta 12m, peso/altura 12m, 2 visitas ACS 12m, vacina Influenza 12m) dividido pelo total de idosos vinculados.',
         desc: 'Avalia a atenção integral a indivíduos com 60 anos ou mais vinculados às equipes de Saúde da Família.'
       },
       mulher: {
         titulo: 'C7 — Cuidado da Mulher na Prevenção do Câncer',
+        curto: 'C7 — Cuidado da Mulher na Prevenção do Câncer',
         fonte: 'SIAPS / SISCAN / e-SUS APS (Portaria GM/MS Nº 3.493/2024)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
-        formula: 'Acompanhamento de mulheres na faixa etária elegível com exame citopatológico de colo do útero, vacinação HPV, saúde sexual/reprodutiva e mamografia.',
-        desc: 'Foco no rastreamento oportuno e diagnóstico precoce de neoplasias femininas.'
+        formula: 'Soma das razões ponderadas por faixa etária: Citopatológico 25–64a (20 pts) + HPV 9–14a (30 pts) + Saúde Sexual/Reprodutiva 14–69a (30 pts) + Mamografia 50–69a (20 pts).',
+        desc: 'Foco no rastreamento oportuno do câncer do colo do útero e de mama, vacinação HPV e atenção à saúde sexual e reprodutiva.'
       },
       bucal_emulti: {
         titulo: 'Anexo V — Saúde Bucal (eSB) e Equipes eMulti',
+        curto: 'Anexo V — Saúde Bucal (eSB) e Equipes eMulti',
         fonte: 'SISAB / CNES (Portaria GM/MS Nº 3.493/2024 e Nº 7.799/2025)',
         par: 'Ótimo > 75 a 100 | Bom > 50 a 75 | Suficiente > 25 a 50 | Regular ≤ 25',
         formula: 'Indicadores odontológicos (1ª consulta, tratamento concluído, exodontia, escovação supervisionada, preventivos e ART) e ações compartilhadas eMulti.',
@@ -1295,59 +1436,258 @@
       }
     };
 
-    function getActiveApsTeams() {
-      return APS_RAW_TEAMS.map(t => {
-        const totalAtend = t.esp; // Denominador C1 do e-Gestor (Volume Total)
-        const espReal = Math.max(0, totalAtend - t.prog); // Demanda Espontânea Real
-        const scoreMaisAcesso = t.scoreMaisAcesso;
-        const propProg = scoreMaisAcesso;
-        const propEsp = Number((100 - propProg).toFixed(2));
-        const praticasGest = t.gestPraticas;
-        const praticasInfantil = t.infantilPraticas;
+    function getSpreadsheetId() {
+      const inputEl = document.getElementById('sheets-spreadsheet-id');
+      const saved = localStorage.getItem('sms_planaltina_spreadsheet_id');
+      return (inputEl?.value || saved || DEFAULT_SPREADSHEET_ID).trim();
+    }
+
+    function normalizeEquipeId(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim().toUpperCase().replace(/\s+/g, ' ');
+      const m = s.match(/ESF\s*0*(\d+)/i);
+      if (m) return 'ESF ' + String(parseInt(m[1], 10)).padStart(2, '0');
+      return s;
+    }
+
+    function normalizeCompetencia(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      const mIso = s.match(/^(\d{4})[-\/](\d{1,2})$/);
+      if (mIso) return `${mIso[1]}-${String(parseInt(mIso[2], 10)).padStart(2, '0')}`;
+      const mBr = s.match(/^(\d{1,2})[-\/](\d{4})$/);
+      if (mBr) return `${mBr[2]}-${String(parseInt(mBr[1], 10)).padStart(2, '0')}`;
+      return s;
+    }
+
+    function formatCompetenciaLabel(comp, shortFormat = false) {
+      const m = String(comp || '').match(/^(\d{4})-(\d{2})$/);
+      if (!m) return comp || '-';
+      const idx = parseInt(m[2], 10) - 1;
+      const nomeMes = shortFormat ? (MESES_ABREV[idx] || m[2]) : (MESES_EXTENSO[idx] || m[2]);
+      return shortFormat ? `${nomeMes}/${m[1]}` : `${nomeMes} / ${m[1]}`;
+    }
+
+    // Parser CSV RFC-4180 completo (suporta aspas, vírgulas internas e quebras)
+    function parseCSV(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (clean[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (c === '\r' || c === '\n') {
+            if (c === '\r' && clean[i + 1] === '\n') i++;
+            row.push(field.trim());
+            if (row.some(cell => cell !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += c;
+          }
+        }
+      }
+      row.push(field.trim());
+      if (row.some(cell => cell !== '')) rows.push(row);
+      return rows;
+    }
+
+    function parseNumBR(val) {
+      if (val === undefined || val === null) return null;
+      let s = String(val).trim().replace(/^'/, '');
+      if (s === '') return null;
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (s.includes(',')) {
+        s = s.replace(',', '.');
+      }
+      const num = parseFloat(s);
+      return isNaN(num) ? null : num;
+    }
+
+    function csvToObjects(text) {
+      const rows = parseCSV(text);
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      const out = [];
+      for (let i = 1; i < rows.length; i++) {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = (rows[i][idx] ?? '').trim(); });
+        out.push(obj);
+      }
+      return out;
+    }
+
+    function getAllCompetencias() {
+      const keys = Object.keys(APS_STORE).filter(k => {
+        const comp = APS_STORE[k];
+        return comp && Object.values(comp).some(m => m && Object.keys(m).length > 0);
+      });
+      keys.sort((a, b) => b.localeCompare(a));
+      return keys.length ? keys : ['2026-07'];
+    }
+
+    function hasAxisDataInCompetencia(eixoKey, competencia) {
+      if (eixoKey === 'bucal_emulti') return false;
+      const compData = APS_STORE[competencia];
+      if (!compData || !compData[eixoKey]) return false;
+      return Object.keys(compData[eixoKey]).length > 0;
+    }
+
+    function populateApsCompetencias() {
+      const sel = document.getElementById('aps-select-mes');
+      if (!sel) return;
+      const prev = sel.value;
+      const comps = getAllCompetencias();
+      sel.innerHTML = '';
+      comps.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = formatCompetenciaLabel(c, false);
+        sel.appendChild(opt);
+      });
+      sel.value = comps.includes(prev) ? prev : comps[0];
+    }
+
+    function updateApsAxisDropdownLabels(competencia) {
+      const sel = document.getElementById('aps-select-eixo');
+      if (!sel) return;
+      Array.from(sel.options).forEach(opt => {
+        const k = opt.value;
+        const meta = APS_EIXOS_META[k];
+        if (!meta) return;
+        if (k === 'bucal_emulti') {
+          opt.textContent = `${meta.curto} (Em Homologação)`;
+        } else if (hasAxisDataInCompetencia(k, competencia)) {
+          opt.textContent = `${meta.curto} (Dados Reais)`;
+        } else {
+          opt.textContent = `${meta.curto} (Planilha Pronta • Aguardando Dados)`;
+        }
+      });
+    }
+
+    function getActiveApsTeams(competencia) {
+      const comp = competencia || document.getElementById('aps-select-mes')?.value || getAllCompetencias()[0];
+      const compData = APS_STORE[comp] || {};
+
+      return APS_CATALOG.filter(c => (c.status || 'ATIVA').toUpperCase() === 'ATIVA').map(c => {
+        const id = c.id;
+        const d1 = compData.mais_acesso?.[id] || null;
+        const d2 = compData.infantil?.[id] || null;
+        const d3 = compData.gestacao?.[id] || null;
+        const d4 = compData.diabetes?.[id] || null;
+        const d5 = compData.hipertensao?.[id] || null;
+        const d6 = compData.idoso?.[id] || null;
+        const d7 = compData.mulher?.[id] || null;
+
+        const prog = d1 ? d1.prog : 0;
+        const totalAtend = d1 ? d1.total : 0;
+        const espReal = d1 ? (d1.esp ?? Math.max(0, totalAtend - prog)) : 0;
+        const scoreMaisAcesso = d1 ? d1.score : null;
+
+        const numEq = id.replace(/^ESF\s+/i, '');
+        const labelDuplo = `eSF ${numEq} — ${c.nomeUbs}`;
 
         return {
-          ...t,
+          ...c,
+          competencia: comp,
+          labelDuplo,
+          prog,
           esp: espReal,
           totalAtend,
-          labelDuplo: `eSF ${t.id.replace('ESF ', '')} — ${t.bairro}`,
-          scoreMaisAcesso,
-          propProg,
-          propEsp,
-          praticasGest,
-          praticasInfantil,
+          propProg: scoreMaisAcesso ?? 0,
+          propEsp: scoreMaisAcesso !== null ? Number((100 - scoreMaisAcesso).toFixed(2)) : 0,
+
+          // C2 Infantil
+          totalCriancas: d2 ? d2.total : 0,
+          pontosInfantil: d2 ? d2.pts : 0,
+          praticasInfantil: d2 ? d2.praticas : [0, 0, 0, 0, 0],
+
+          // C3 Gestação
+          totalGestantes: d3 ? d3.total : 0,
+          pontosGestantes: d3 ? d3.pts : 0,
+          praticasGest: d3 ? d3.praticas : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+
+          // C4 Diabetes
+          totalDiabeticos: d4 ? d4.total : 0,
+          pontosDiabetes: d4 ? d4.pts : 0,
+          praticasDiabetes: d4 ? d4.praticas : [0, 0, 0, 0, 0, 0],
+
+          // C5 Hipertensão
+          totalHipertensos: d5 ? d5.total : 0,
+          pontosHipertensao: d5 ? d5.pts : 0,
+          praticasHipertensao: d5 ? d5.praticas : [0, 0, 0, 0],
+
+          // C6 Idoso
+          totalIdosos: d6 ? d6.total : 0,
+          pontosIdoso: d6 ? d6.pts : 0,
+          praticasIdoso: d6 ? d6.praticas : [0, 0, 0, 0],
+
+          // C7 Mulher
+          praticasMulher: d7 ? d7.praticas : [
+            { num: 0, den: 0, pts: 0 },
+            { num: 0, den: 0, pts: 0 },
+            { num: 0, den: 0, pts: 0 },
+            { num: 0, den: 0, pts: 0 }
+          ],
+
           scoresPorEixo: {
             mais_acesso: scoreMaisAcesso,
-            infantil: t.scoreInfantil,
-            gestacao: t.scoreGestantes,
-            diabetes: Number(Math.min(86, t.scoreGestantes * 0.98).toFixed(2)),
-            hipertensao: Number(Math.min(88, t.scoreGestantes * 1.05).toFixed(2)),
-            idoso: Number(Math.min(90, t.scoreGestantes * 1.08).toFixed(2)),
-            mulher: Number(Math.min(85, t.scoreGestantes * 0.94).toFixed(2)),
-            bucal_emulti: Number(Math.min(89, t.scoreGestantes * 1.03).toFixed(2))
+            infantil: d2 ? d2.score : null,
+            gestacao: d3 ? d3.score : null,
+            diabetes: d4 ? d4.score : null,
+            hipertensao: d5 ? d5.score : null,
+            idoso: d6 ? d6.score : null,
+            mulher: d7 ? d7.score : null,
+            bucal_emulti: null
           }
         };
       });
     }
 
     function classifyPortaria3493(score, eixoKey = 'gestacao') {
+      const s = score ?? 0;
       if (eixoKey === 'mais_acesso') {
-        if (score > 50 && score <= 70) {
+        if (s > 50 && s <= 70) {
           return { label: 'Ótimo', tier: 4, valor: 8000, badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300', barColor: '#10b981' };
-        } else if (score > 30 && score <= 50) {
+        } else if (s > 30 && s <= 50) {
           return { label: 'Bom', tier: 3, valor: 6000, badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300', barColor: '#0284c7' };
-        } else if (score > 10 && score <= 30) {
+        } else if (s > 10 && s <= 30) {
           return { label: 'Suficiente', tier: 2, valor: 4000, badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', barColor: '#f59e0b' };
-        } else if (score > 70) {
+        } else if (s > 70) {
           return { label: 'Regular (>70%)', tier: 1, valor: 2000, badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300', barColor: '#ef4444' };
         } else {
           return { label: 'Regular (≤10%)', tier: 1, valor: 2000, badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300', barColor: '#ef4444' };
         }
       } else {
-        if (score > 75) {
+        if (s > 75) {
           return { label: 'Ótimo', tier: 4, valor: 8000, badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300', barColor: '#10b981' };
-        } else if (score > 50 && score <= 75) {
+        } else if (s > 50 && s <= 75) {
           return { label: 'Bom', tier: 3, valor: 6000, badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300', barColor: '#0284c7' };
-        } else if (score > 25 && score <= 50) {
+        } else if (s > 25 && s <= 50) {
           return { label: 'Suficiente', tier: 2, valor: 4000, badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', barColor: '#f59e0b' };
         } else {
           return { label: 'Regular', tier: 1, valor: 2000, badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300', barColor: '#ef4444' };
@@ -1357,8 +1697,8 @@
 
     function sortTeamsByAxis(teams, eixoKey) {
       return [...teams].sort((a, b) => {
-        const sA = a.scoresPorEixo[eixoKey];
-        const sB = b.scoresPorEixo[eixoKey];
+        const sA = a.scoresPorEixo[eixoKey] ?? 0;
+        const sB = b.scoresPorEixo[eixoKey] ?? 0;
         if (eixoKey !== 'mais_acesso') return sB - sA;
 
         const cA = classifyPortaria3493(sA, 'mais_acesso');
@@ -1397,15 +1737,16 @@
     }
 
     function parseCSVNumber(val) {
-      if (val === undefined || val === null || val.toString().trim() === '') return null;
-      const strVal = val.toString().trim().replace(',', '.');
-      const num = parseFloat(strVal);
-      return isNaN(num) ? null : num;
+      return parseNumBR(val);
     }
 
-    function populateApsTeamDropdown() {
+    function populateApsTeamDropdown(forceRebuild = false) {
       const sel = document.getElementById('aps-select-equipe');
-      if (!sel || sel.options.length > 0) return;
+      if (!sel) return;
+      if (!forceRebuild && sel.options.length > 0) return;
+
+      const prevVal = sel.value || 'ESF 10';
+      sel.innerHTML = '';
 
       const activeTeams = getActiveApsTeams();
 
@@ -1418,15 +1759,17 @@
       sel.appendChild(optGroupMun);
 
       const optGroupEq = document.createElement('optgroup');
-      optGroupEq.label = 'Por Equipe Individual (25 eSF)';
+      optGroupEq.label = 'Por Equipe / UBS (25 eSF)';
       activeTeams.forEach(t => {
         const o = document.createElement('option');
         o.value = t.id;
         o.textContent = `${t.labelDuplo} (CNES ${t.cnes})`;
-        if (t.id === 'ESF 10') o.selected = true;
         optGroupEq.appendChild(o);
       });
       sel.appendChild(optGroupEq);
+
+      const hasPrev = Array.from(sel.options).some(o => o.value === prevVal);
+      sel.value = hasPrev ? prevVal : 'ESF 10';
     }
 
     function switchApsSubView(view) {
@@ -1465,66 +1808,88 @@
         return LABELS_GESTANTES_11.map((label, i) => ({
           num: i + 1,
           label,
-          val: targetEntity.praticasGest[i]
+          val: targetEntity.praticasGest[i] || 0,
+          den: targetEntity.totalGestantes || 1
         }));
       } else if (eixoKey === 'infantil') {
         return LABELS_INFANTIL_5.map((label, i) => ({
           num: i + 1,
           label,
-          val: targetEntity.praticasInfantil[i]
+          val: targetEntity.praticasInfantil[i] || 0,
+          den: targetEntity.totalCriancas || 1
         }));
+      } else if (eixoKey === 'diabetes') {
+        return LABELS_DIABETES_6.map((label, i) => ({
+          num: i + 1,
+          label,
+          val: targetEntity.praticasDiabetes[i] || 0,
+          den: targetEntity.totalDiabeticos || 1
+        }));
+      } else if (eixoKey === 'hipertensao') {
+        return LABELS_HIPERTENSAO_4.map((label, i) => ({
+          num: i + 1,
+          label,
+          val: targetEntity.praticasHipertensao[i] || 0,
+          den: targetEntity.totalHipertensos || 1
+        }));
+      } else if (eixoKey === 'idoso') {
+        return LABELS_IDOSO_4.map((label, i) => ({
+          num: i + 1,
+          label,
+          val: targetEntity.praticasIdoso[i] || 0,
+          den: targetEntity.totalIdosos || 1
+        }));
+      } else if (eixoKey === 'mulher') {
+        return LABELS_MULHER_4.map((item, i) => {
+          const p = targetEntity.praticasMulher[i] || { num: 0, den: 0, pts: 0 };
+          const perc = p.den > 0 ? (p.num / p.den) * 100 : 0;
+          return {
+            num: i + 1,
+            label: item.label,
+            val: p.num,
+            den: p.den,
+            perc,
+            pts: p.pts,
+            maxPts: item.peso
+          };
+        });
       } else if (eixoKey === 'mais_acesso') {
         return [
-          { num: 1, label: 'Atendimentos de Demanda Programada (Cuidado Continuado)', val: targetEntity.prog },
-          { num: 2, label: 'Atendimentos de Demanda Espontânea (Agudos/Acolhimento)', val: targetEntity.esp }
+          { num: 1, label: 'Atendimentos de Demanda Programada (Cuidado Continuado)', val: targetEntity.prog, den: targetEntity.totalAtend || 1 },
+          { num: 2, label: 'Atendimentos de Demanda Espontânea (Agudos/Acolhimento)', val: targetEntity.esp, den: targetEntity.totalAtend || 1 }
         ];
-      } else {
-        const base = targetEntity.praticasGest[0] || 40;
-        const mapas = {
-          hipertensao: [
-            { num: 1, label: '≥ 01 Consulta Presencial ou Remota (Méd/Enf) no semestre', val: Math.round(base * 3.4) },
-            { num: 2, label: '≥ 01 Registro de Aferição de Pressão Arterial no semestre', val: Math.round(base * 3.2) },
-            { num: 3, label: '≥ 01 Registro Simultâneo de Peso e Altura no ano', val: Math.round(base * 2.8) },
-            { num: 4, label: '≥ 02 Visitas Domiciliares de ACS com intervalo ≥ 30 dias', val: Math.round(base * 2.5) }
-          ],
-          diabetes: [
-            { num: 1, label: '≥ 01 Consulta Presencial ou Remota (Méd/Enf) no semestre', val: Math.round(base * 1.8) },
-            { num: 2, label: '≥ 01 Registro de Aferição de Pressão Arterial no semestre', val: Math.round(base * 1.7) },
-            { num: 3, label: '≥ 02 Visitas Domiciliares de ACS com intervalo ≥ 30 dias', val: Math.round(base * 1.5) },
-            { num: 4, label: '≥ 01 Registro de Solicitação/Avaliação de Hemoglobina Glicada (HbA1c)', val: Math.round(base * 1.2) },
-            { num: 5, label: '≥ 01 Registro de Avaliação dos Pés (Exame do Pé Diabético)', val: Math.round(base * 0.7) }
-          ],
-          mulher: [
-            { num: 1, label: 'Exame Citopatológico do Colo do Útero (Mulheres 25 a 64 anos)', val: Math.round(base * 2.9) },
-            { num: 2, label: 'Vacinação contra HPV em Crianças/Adolescentes (9 a 14 anos)', val: Math.round(base * 1.9) },
-            { num: 3, label: 'Atendimentos Clínicos sobre Saúde Sexual e Reprodutiva', val: Math.round(base * 2.2) },
-            { num: 4, label: 'Solicitação e Avaliação de Mamografia de Rastreamento (50 a 69 anos)', val: Math.round(base * 1.3) }
-          ],
-          idoso: [
-            { num: 1, label: '≥ 01 Consulta Presencial ou Remota (Méd/Enf) nos últimos 12 meses', val: Math.round(base * 2.6) },
-            { num: 2, label: '≥ 01 Registro Simultâneo de Peso e Altura nos últimos 12 meses', val: Math.round(base * 2.3) },
-            { num: 3, label: '≥ 02 Visitas Domiciliares realizadas por ACS/TACS', val: Math.round(base * 2.4) },
-            { num: 4, label: 'Vacinação contra Influenza registrada na RNDS', val: Math.round(base * 2.0) },
-            { num: 5, label: 'Avaliação Multidimensional da Pessoa Idosa (IVCF) realizada', val: Math.round(base * 1.1) }
-          ],
-          bucal_emulti: [
-            { num: 1, label: 'Procedimentos Odontológicos Preventivos na APS (eSB)', val: Math.round(base * 3.1) },
-            { num: 2, label: '1ª Consulta Odontológica Programática Realizada (eSB)', val: Math.round(base * 2.0) },
-            { num: 3, label: 'Ações de Escovação Dental Supervisionada (eSB)', val: Math.round(base * 1.8) },
-            { num: 4, label: 'Tratamentos Odontológicos Concluídos (eSB)', val: Math.round(base * 1.3) },
-            { num: 5, label: 'Ações Interprofissionais Compartilhadas Realizadas (eMulti)', val: Math.round(base * 0.9) }
-          ]
-        };
-        return mapas[eixoKey] || [];
       }
+      return [];
+    }
+
+    function updateExecutiveApsCard() {
+      const comps = getAllCompetencias();
+      const latestComp = comps[0];
+      const teams = getActiveApsTeams(latestComp);
+      const sumTotal = teams.reduce((a, t) => a + t.totalAtend, 0);
+      const sumProg = teams.reduce((a, t) => a + t.prog, 0);
+      const sumEsp = teams.reduce((a, t) => a + t.esp, 0);
+
+      const badgeEl = document.getElementById('exec-aps-badge');
+      const volEl = document.getElementById('exec-aps-volume');
+      const descEl = document.getElementById('exec-aps-desc');
+      if (badgeEl) badgeEl.textContent = `25 eSF • ${formatCompetenciaLabel(latestComp, true)}`;
+      if (volEl) volEl.textContent = `${fmtNum(sumTotal, 0)} atend./mês`;
+      if (descEl) descEl.textContent = `Volume mensal consolidado da rede (${fmtNum(sumProg, 0)} programados e ${fmtNum(sumEsp, 0)} espontâneos em ${formatCompetenciaLabel(latestComp, false)}).`;
     }
 
     function renderApsView() {
+      populateApsCompetencias();
       populateApsTeamDropdown();
-      const activeTeams = getActiveApsTeams();
+
+      const compSel = document.getElementById('aps-select-mes')?.value || getAllCompetencias()[0];
+      updateApsAxisDropdownLabels(compSel);
+
+      const activeTeams = getActiveApsTeams(compSel);
       const eixoKey = document.getElementById('aps-select-eixo')?.value || 'mais_acesso';
       const eqSel = document.getElementById('aps-select-equipe')?.value || 'ESF 10';
       const metaEixo = APS_EIXOS_META[eixoKey];
+      const compLabel = formatCompetenciaLabel(compSel, false);
 
       document.getElementById('drawer-ind-title').textContent = metaEixo.titulo;
       document.getElementById('drawer-ind-source').textContent = metaEixo.fonte;
@@ -1532,8 +1897,45 @@
       document.getElementById('drawer-ind-formula').textContent = metaEixo.formula;
       document.getElementById('drawer-ind-desc').textContent = metaEixo.desc;
 
+      const emptyNotice = document.getElementById('aps-empty-axis-notice');
+      const diagDiv = document.getElementById('aps-subview-diagnostico');
+      const rankDiv = document.getElementById('aps-subview-ranking');
+
+      const hasData = hasAxisDataInCompetencia(eixoKey, compSel);
+      if (!hasData) {
+        if (emptyNotice) {
+          emptyNotice.classList.remove('hidden');
+          const tEl = document.getElementById('aps-empty-axis-title');
+          const dEl = document.getElementById('aps-empty-axis-desc');
+          const tabName = APS_TAB_BY_AXIS[eixoKey];
+          if (tEl) tEl.textContent = `${metaEixo.titulo} — Aguardando dados reais para ${compLabel}`;
+          if (dEl) {
+            dEl.textContent = tabName
+              ? `A aba "${tabName}" da Planilha Google ainda não possui registros para ${compLabel}. Nenhum dado fictício é exibido. Preencha as 25 linhas nessa aba e clique em "Sincronizar Agora".`
+              : `Este módulo complementar (Anexo V — Saúde Bucal e eMulti) aguarda extração nominal do SISAB/SIAPS para integração na Planilha Google.`;
+          }
+        }
+        diagDiv.classList.add('hidden');
+        rankDiv.classList.add('hidden');
+        renderApsAuditTable(activeTeams, eixoKey, compSel, eqSel);
+        lucide.createIcons();
+        return;
+      }
+
+      if (emptyNotice) emptyNotice.classList.add('hidden');
+      if (currentApsSubView === 'diagnostico') {
+        diagDiv.classList.remove('hidden');
+        rankDiv.classList.add('hidden');
+      } else {
+        diagDiv.classList.add('hidden');
+        rankDiv.classList.remove('hidden');
+      }
+
       const rankedByAxis = sortTeamsByAxis(activeTeams, eixoKey);
-      const mediaMunicipalPontuacao = activeTeams.reduce((acc, t) => acc + t.scoresPorEixo[eixoKey], 0) / activeTeams.length;
+      const validScores = activeTeams.filter(t => t.scoresPorEixo[eixoKey] !== null);
+      const mediaMunicipalPontuacao = validScores.length
+        ? validScores.reduce((acc, t) => acc + t.scoresPorEixo[eixoKey], 0) / validScores.length
+        : 0;
       const mediaPropProgMunicipal = activeTeams.reduce((acc, t) => acc + t.propProg, 0) / activeTeams.length;
       const mediaPropEspMunicipal = 100 - mediaPropProgMunicipal;
       const totalEspMunicipal = activeTeams.reduce((acc, t) => acc + t.esp, 0);
@@ -1545,11 +1947,28 @@
         const sumProg = activeTeams.reduce((a, t) => a + t.prog, 0);
         const sumEsp = activeTeams.reduce((a, t) => a + t.esp, 0);
         const sumTotal = activeTeams.reduce((a, t) => a + t.totalAtend, 0);
-        const sumGestantes = activeTeams.reduce((a, t) => a + (t.totalGestantes || 0), 0);
-        const sumCriancas = activeTeams.reduce((a, t) => a + (t.totalCriancas || 0), 0);
-        const sumPontosInfantil = activeTeams.reduce((a, t) => a + (t.pontosInfantil || 0), 0);
-        const sumPraticasGest = LABELS_GESTANTES_11.map((_, idx) => activeTeams.reduce((a, t) => a + t.praticasGest[idx], 0));
-        const sumPraticasInf = LABELS_INFANTIL_5.map((_, idx) => activeTeams.reduce((a, t) => a + t.praticasInfantil[idx], 0));
+        const sumCriancas = activeTeams.reduce((a, t) => a + t.totalCriancas, 0);
+        const sumPontosInf = activeTeams.reduce((a, t) => a + t.pontosInfantil, 0);
+        const sumGestantes = activeTeams.reduce((a, t) => a + t.totalGestantes, 0);
+        const sumPontosGest = activeTeams.reduce((a, t) => a + t.pontosGestantes, 0);
+        const sumDiabeticos = activeTeams.reduce((a, t) => a + t.totalDiabeticos, 0);
+        const sumPontosDiab = activeTeams.reduce((a, t) => a + t.pontosDiabetes, 0);
+        const sumHipertensos = activeTeams.reduce((a, t) => a + t.totalHipertensos, 0);
+        const sumPontosHas = activeTeams.reduce((a, t) => a + t.pontosHipertensao, 0);
+        const sumIdosos = activeTeams.reduce((a, t) => a + t.totalIdosos, 0);
+        const sumPontosIdoso = activeTeams.reduce((a, t) => a + t.pontosIdoso, 0);
+
+        const sumPraticasInf = LABELS_INFANTIL_5.map((_, idx) => activeTeams.reduce((a, t) => a + (t.praticasInfantil[idx] || 0), 0));
+        const sumPraticasGest = LABELS_GESTANTES_11.map((_, idx) => activeTeams.reduce((a, t) => a + (t.praticasGest[idx] || 0), 0));
+        const sumPraticasDiab = LABELS_DIABETES_6.map((_, idx) => activeTeams.reduce((a, t) => a + (t.praticasDiabetes[idx] || 0), 0));
+        const sumPraticasHas = LABELS_HIPERTENSAO_4.map((_, idx) => activeTeams.reduce((a, t) => a + (t.praticasHipertensao[idx] || 0), 0));
+        const sumPraticasIdoso = LABELS_IDOSO_4.map((_, idx) => activeTeams.reduce((a, t) => a + (t.praticasIdoso[idx] || 0), 0));
+        const sumPraticasMulher = LABELS_MULHER_4.map((item, idx) => {
+          const num = activeTeams.reduce((a, t) => a + (t.praticasMulher[idx]?.num || 0), 0);
+          const den = activeTeams.reduce((a, t) => a + (t.praticasMulher[idx]?.den || 0), 0);
+          const pts = den > 0 ? Number(((num / den) * item.peso).toFixed(2)) : 0;
+          return { num, den, pts };
+        });
 
         targetEntity = {
           id: 'MUNICIPIO',
@@ -1557,14 +1976,25 @@
           prog: sumProg,
           esp: sumEsp,
           totalAtend: sumTotal,
-          totalGestantes: sumGestantes,
           totalCriancas: sumCriancas,
-          pontosInfantil: sumPontosInfantil,
+          pontosInfantil: sumPontosInf,
+          praticasInfantil: sumPraticasInf,
+          totalGestantes: sumGestantes,
+          pontosGestantes: sumPontosGest,
+          praticasGest: sumPraticasGest,
+          totalDiabeticos: sumDiabeticos,
+          pontosDiabetes: sumPontosDiab,
+          praticasDiabetes: sumPraticasDiab,
+          totalHipertensos: sumHipertensos,
+          pontosHipertensao: sumPontosHas,
+          praticasHipertensao: sumPraticasHas,
+          totalIdosos: sumIdosos,
+          pontosIdoso: sumPontosIdoso,
+          praticasIdoso: sumPraticasIdoso,
+          praticasMulher: sumPraticasMulher,
           propProg: Number(mediaPropProgMunicipal.toFixed(2)),
           propEsp: Number(mediaPropEspMunicipal.toFixed(2)),
-          scoreAtual: Number(mediaMunicipalPontuacao.toFixed(2)),
-          praticasGest: sumPraticasGest,
-          praticasInfantil: sumPraticasInf
+          scoreAtual: Number(mediaMunicipalPontuacao.toFixed(2))
         };
         rankPosText = 'Média das 25 eSF';
       } else {
@@ -1572,17 +2002,18 @@
         const pos = rankedByAxis.findIndex(t => t.id === found.id) + 1;
         targetEntity = {
           ...found,
-          scoreAtual: found.scoresPorEixo[eixoKey]
+          scoreAtual: found.scoresPorEixo[eixoKey] ?? 0
         };
         rankPosText = `${pos}º de 25 eSF`;
       }
 
       const practices = getPracticesForAxis(eixoKey, targetEntity);
-      const sortedPractices = [...practices].sort((a, b) => b.val - a.val);
+      const sortedPractices = [...practices].sort((a, b) => {
+        if (eixoKey === 'mulher') return b.perc - a.perc;
+        return b.val - a.val;
+      });
 
-      // =====================================================================
-      // CARD 1: PONTUAÇÃO + RODAPÉ COMPLETO (MÉDIA PLANALTINA E PORTARIA 3.493)
-      // =====================================================================
+      // CARD 1: PONTUAÇÃO + MÉDIA PLANALTINA + PORTARIA 3.493
       const faixa = classifyPortaria3493(targetEntity.scoreAtual, eixoKey);
       const sufixoCard1 = eixoKey === 'mais_acesso' ? '%' : '';
       document.getElementById('aps-kpi1-title').textContent = eixoKey === 'mais_acesso'
@@ -1594,22 +2025,19 @@
       badge1.textContent = faixa.label;
       badge1.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${faixa.badgeClass}`;
 
-      const kpi1FooterLeft = document.getElementById('aps-kpi1-footer-left');
+      document.getElementById('aps-kpi1-footer-left').textContent = `Média Planaltina: ${fmtNum(mediaMunicipalPontuacao, 2)}${sufixoCard1}`;
       const kpi1FooterRight = document.getElementById('aps-kpi1-footer-right');
-      kpi1FooterLeft.textContent = `Média Planaltina: ${fmtNum(mediaMunicipalPontuacao, 2)}${sufixoCard1}`;
       kpi1FooterRight.className = 'font-mono font-semibold text-slate-700 dark:text-slate-300';
       kpi1FooterRight.textContent = 'Portaria 3.493';
 
-      // =====================================================================
-      // CARD 2: ESPECÍFICO POR EIXO COM RODAPÉ COMPLETO DOS DOIS LADOS
-      // =====================================================================
+      // CARD 2: ESPECÍFICO POR EIXO
       const kpi2IconWrap = document.getElementById('aps-kpi2-icon-wrap');
       const kpi2FooterRight = document.getElementById('aps-kpi2-footer-right');
 
       if (eixoKey === 'gestacao') {
         const totalGest = targetEntity.totalGestantes || 1;
-        const teste1Tri = targetEntity.praticasGest[10];
-        const teste3Tri = targetEntity.praticasGest[9];
+        const teste1Tri = targetEntity.praticasGest[6]; // p7_testes_1tri
+        const teste3Tri = targetEntity.praticasGest[7]; // p8_testes_3tri
         const perc1Tri = (teste1Tri / totalGest) * 100;
         const perc3Tri = (teste3Tri / totalGest) * 100;
 
@@ -1632,6 +2060,50 @@
         document.getElementById('aps-kpi2-footer-left').textContent = `Pontuação acumulada: ${fmtNum(targetEntity.pontosInfantil, 0)} pts`;
         kpi2IconWrap.innerHTML = `<i data-lucide="baby" class="w-4 h-4"></i>`;
         kpi2FooterRight.textContent = `Vacinas: ${fmtNum(vacinas, 0)} (${fmtNum(percVac, 1)}%)`;
+      } else if (eixoKey === 'hipertensao') {
+        const totHas = targetEntity.totalHipertensos || 1;
+        const consHas = targetEntity.praticasHipertensao[0];
+        const paHas = targetEntity.praticasHipertensao[1];
+        const acsHas = targetEntity.praticasHipertensao[3];
+        document.getElementById('aps-kpi2-title').textContent = 'Consultas (6m) / Aferição PA (6m)';
+        document.getElementById('aps-kpi2-value').textContent = `${fmtNum(consHas, 0)} / ${fmtNum(paHas, 0)}`;
+        document.getElementById('aps-kpi2-sub').textContent = `(${fmtNum(totHas, 0)} hipertensos)`;
+        document.getElementById('aps-kpi2-footer-left').textContent = `2 Visitas ACS (12m): ${fmtNum(acsHas, 0)} (${fmtNum((acsHas / totHas) * 100, 1)}%)`;
+        kpi2IconWrap.innerHTML = `<i data-lucide="heart-pulse" class="w-4 h-4"></i>`;
+        kpi2FooterRight.textContent = `${fmtNum((consHas / totHas) * 100, 1)}% com consulta`;
+      } else if (eixoKey === 'idoso') {
+        const totId = targetEntity.totalIdosos || 1;
+        const consId = targetEntity.praticasIdoso[0];
+        const fluId = targetEntity.praticasIdoso[3];
+        const acsId = targetEntity.praticasIdoso[2];
+        document.getElementById('aps-kpi2-title').textContent = 'Consultas (12m) / Vacina Influenza';
+        document.getElementById('aps-kpi2-value').textContent = `${fmtNum(consId, 0)} / ${fmtNum(fluId, 0)}`;
+        document.getElementById('aps-kpi2-sub').textContent = `(${fmtNum(totId, 0)} idosos)`;
+        document.getElementById('aps-kpi2-footer-left').textContent = `2 Visitas ACS (12m): ${fmtNum(acsId, 0)} (${fmtNum((acsId / totId) * 100, 1)}%)`;
+        kpi2IconWrap.innerHTML = `<i data-lucide="users" class="w-4 h-4"></i>`;
+        kpi2FooterRight.textContent = `Influenza: ${fmtNum((fluId / totId) * 100, 1)}%`;
+      } else if (eixoKey === 'diabetes') {
+        const totDb = targetEntity.totalDiabeticos || 1;
+        const consDb = targetEntity.praticasDiabetes[0];
+        const hba1c = targetEntity.praticasDiabetes[4];
+        const pes = targetEntity.praticasDiabetes[5];
+        document.getElementById('aps-kpi2-title').textContent = 'HbA1c (12m) / Avaliação dos Pés';
+        document.getElementById('aps-kpi2-value').textContent = `${fmtNum(hba1c, 0)} / ${fmtNum(pes, 0)}`;
+        document.getElementById('aps-kpi2-sub').textContent = `(${fmtNum(totDb, 0)} diabéticos)`;
+        document.getElementById('aps-kpi2-footer-left').textContent = `Consulta (6m): ${fmtNum(consDb, 0)} (${fmtNum((consDb / totDb) * 100, 1)}%)`;
+        kpi2IconWrap.innerHTML = `<i data-lucide="droplet" class="w-4 h-4"></i>`;
+        kpi2FooterRight.textContent = `HbA1c: ${fmtNum((hba1c / totDb) * 100, 1)}%`;
+      } else if (eixoKey === 'mulher') {
+        const pCito = practices[0];
+        const pHpv = practices[1];
+        const pSsr = practices[2];
+        const pMamo = practices[3];
+        document.getElementById('aps-kpi2-title').textContent = 'Citopatológico / Mamografia';
+        document.getElementById('aps-kpi2-value').textContent = `${fmtNum(pCito.perc, 1)}% / ${fmtNum(pMamo.perc, 1)}%`;
+        document.getElementById('aps-kpi2-sub').textContent = `(${fmtNum(pCito.val, 0)} cito • ${fmtNum(pMamo.val, 0)} mamo)`;
+        document.getElementById('aps-kpi2-footer-left').textContent = `HPV (9–14a): ${fmtNum(pHpv.perc, 1)}% (${fmtNum(pHpv.val, 0)}/${fmtNum(pHpv.den, 0)})`;
+        kpi2IconWrap.innerHTML = `<i data-lucide="ribbon" class="w-4 h-4"></i>`;
+        kpi2FooterRight.textContent = `Saúde Sex./Repr.: ${fmtNum(pSsr.perc, 1)}%`;
       } else {
         const percEspUnidade = 100 - targetEntity.propProg;
         document.getElementById('aps-kpi2-title').textContent = 'Demanda Espontânea (Livre Demanda)';
@@ -1642,9 +2114,7 @@
         kpi2FooterRight.textContent = `Média Planaltina: ${fmtNum(mediaPropEspMunicipal, 2)}%`;
       }
 
-      // =====================================================================
-      // CARD 3 & CARD 4: ADAPTÁVEIS (MELHOR E PIOR INDICADOR COM % E SEM #)
-      // =====================================================================
+      // CARD 3 & CARD 4: ADAPTÁVEIS POR EIXO
       const kpi3IconWrap = document.getElementById('aps-kpi3-icon-wrap');
       const kpi3Badge = document.getElementById('aps-kpi3-badge');
       const kpi4Card = document.getElementById('aps-kpi4-card');
@@ -1662,7 +2132,6 @@
         document.getElementById('aps-kpi3-footer').textContent = `${fmtNum(targetEntity.prog, 0)} Programados + ${fmtNum(targetEntity.esp, 0)} Espontâneos`;
 
         const scoreMA = targetEntity.scoreAtual;
-
         if (scoreMA > 50 && scoreMA <= 70) {
           const margemAcimaPiso = scoreMA - 50;
           const margemAteTeto = 70 - scoreMA;
@@ -1705,17 +2174,14 @@
           kpi4Footer.className = 'truncate font-medium text-rose-600 dark:text-rose-400';
           kpi4Footer.textContent = `Faltam ${fmtNum(faltaPP, 2)} p.p. (+${fmtNum(atendNecessarios, 0)} atend. prog.) p/ Faixa Ótima (> 50%)`;
         }
-      } else if (eixoKey === 'infantil') {
+      } else if (eixoKey === 'mulher') {
         const bestP = sortedPractices[0];
         const worstP = sortedPractices[sortedPractices.length - 1];
-        const totalCri = targetEntity.totalCriancas || 1;
-        const percBest = (bestP.val / totalCri) * 100;
-        const percWorst = (worstP.val / totalCri) * 100;
 
-        document.getElementById('aps-kpi3-title').textContent = 'Maior Conformidade (Ponto Forte)';
-        document.getElementById('aps-kpi3-value').textContent = fmtNum(bestP.val, 0);
+        document.getElementById('aps-kpi3-title').textContent = 'Maior Cobertura (Ponto Forte)';
+        document.getElementById('aps-kpi3-value').textContent = `${fmtNum(bestP.perc, 1)}%`;
         kpi3Badge.className = 'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
-        kpi3Badge.textContent = `${fmtNum(percBest, 1)}% das crianças`;
+        kpi3Badge.textContent = `${fmtNum(bestP.val, 0)} / ${fmtNum(bestP.den, 0)}`;
         kpi3IconWrap.innerHTML = `<i data-lucide="award" class="w-4 h-4"></i>`;
         document.getElementById('aps-kpi3-footer').textContent = bestP.label;
 
@@ -1724,45 +2190,29 @@
         kpi4IconWrap.className = 'p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400';
         kpi4IconWrap.innerHTML = `<i data-lucide="alert-octagon" class="w-4 h-4"></i>`;
         kpi4Value.className = 'text-3xl font-bold tracking-tight text-rose-600 dark:text-rose-400 tabular-nums';
-        kpi4Value.textContent = fmtNum(worstP.val, 0);
+        kpi4Value.textContent = `${fmtNum(worstP.perc, 1)}%`;
         kpi4Badge.className = 'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
-        kpi4Badge.textContent = `${fmtNum(percWorst, 1)}% das crianças`;
-        kpi4Footer.className = 'truncate font-medium text-rose-600 dark:text-rose-400';
-        kpi4Footer.textContent = worstP.label;
-      } else if (eixoKey === 'gestacao') {
-        const bestP = sortedPractices[0];
-        const worstP = sortedPractices[sortedPractices.length - 1];
-        const totalGest = targetEntity.totalGestantes || 1;
-        const percBest = (bestP.val / totalGest) * 100;
-        const percWorst = (worstP.val / totalGest) * 100;
-
-        document.getElementById('aps-kpi3-title').textContent = 'Maior Conformidade (Ponto Forte)';
-        document.getElementById('aps-kpi3-value').textContent = fmtNum(bestP.val, 0);
-        kpi3Badge.className = 'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
-        kpi3Badge.textContent = `${fmtNum(percBest, 1)}% das gestantes`;
-        kpi3IconWrap.innerHTML = `<i data-lucide="award" class="w-4 h-4"></i>`;
-        document.getElementById('aps-kpi3-footer').textContent = bestP.label;
-
-        document.getElementById('aps-kpi4-title').textContent = 'Alerta de Captação / Gargalo';
-        kpi4Card.className = 'bg-white dark:bg-slate-900 p-5 rounded-xl border border-rose-200/90 dark:border-rose-900/60 shadow-sm flex flex-col justify-between';
-        kpi4IconWrap.className = 'p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400';
-        kpi4IconWrap.innerHTML = `<i data-lucide="alert-octagon" class="w-4 h-4"></i>`;
-        kpi4Value.className = 'text-3xl font-bold tracking-tight text-rose-600 dark:text-rose-400 tabular-nums';
-        kpi4Value.textContent = fmtNum(worstP.val, 0);
-        kpi4Badge.className = 'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
-        kpi4Badge.textContent = `${fmtNum(percWorst, 1)}% das gestantes`;
+        kpi4Badge.textContent = `${fmtNum(worstP.val, 0)} / ${fmtNum(worstP.den, 0)}`;
         kpi4Footer.className = 'truncate font-medium text-rose-600 dark:text-rose-400';
         kpi4Footer.textContent = worstP.label;
       } else {
         const bestP = sortedPractices[0];
         const worstP = sortedPractices[sortedPractices.length - 1];
-        const baseRef = bestP.val || 1;
-        const percWorst = (worstP.val / baseRef) * 100;
+        const denMap = {
+          infantil: { tot: targetEntity.totalCriancas || 1, nome: 'das crianças' },
+          gestacao: { tot: targetEntity.totalGestantes || 1, nome: 'das gestantes' },
+          diabetes: { tot: targetEntity.totalDiabeticos || 1, nome: 'dos diabéticos' },
+          hipertensao: { tot: targetEntity.totalHipertensos || 1, nome: 'dos hipertensos' },
+          idoso: { tot: targetEntity.totalIdosos || 1, nome: 'dos idosos' }
+        };
+        const ref = denMap[eixoKey] || { tot: bestP.val || 1, nome: 'da base' };
+        const percBest = (bestP.val / ref.tot) * 100;
+        const percWorst = (worstP.val / ref.tot) * 100;
 
         document.getElementById('aps-kpi3-title').textContent = 'Maior Conformidade (Ponto Forte)';
         document.getElementById('aps-kpi3-value').textContent = fmtNum(bestP.val, 0);
-        kpi3Badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
-        kpi3Badge.textContent = 'Líder na Equipe';
+        kpi3Badge.className = 'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+        kpi3Badge.textContent = `${fmtNum(percBest, 1)}% ${ref.nome}`;
         kpi3IconWrap.innerHTML = `<i data-lucide="award" class="w-4 h-4"></i>`;
         document.getElementById('aps-kpi3-footer').textContent = bestP.label;
 
@@ -1773,7 +2223,7 @@
         kpi4Value.className = 'text-3xl font-bold tracking-tight text-rose-600 dark:text-rose-400 tabular-nums';
         kpi4Value.textContent = fmtNum(worstP.val, 0);
         kpi4Badge.className = 'text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
-        kpi4Badge.textContent = `${fmtNum(percWorst, 1)}% da base`;
+        kpi4Badge.textContent = `${fmtNum(percWorst, 1)}% ${ref.nome}`;
         kpi4Footer.className = 'truncate font-medium text-rose-600 dark:text-rose-400';
         kpi4Footer.textContent = worstP.label;
       }
@@ -1782,34 +2232,47 @@
 
       document.getElementById('aps-chart-left-title').textContent = `${metaEixo.titulo} — ${targetEntity.labelDuplo}`;
       document.getElementById('aps-chart-left-badge').textContent = `${sortedPractices.length} Itens Avaliados`;
-      document.getElementById('aps-diag-table-title').textContent = `Checklist Auditável — ${metaEixo.titulo} (${targetEntity.labelDuplo})`;
+      document.getElementById('aps-diag-table-title').textContent = `Checklist Auditável — ${metaEixo.titulo} (${targetEntity.labelDuplo} • ${compLabel})`;
 
       const intTitulo = document.getElementById('aps-integracao-titulo');
       const intTexto = document.getElementById('aps-integracao-texto');
       const intTag = document.getElementById('aps-integracao-tag');
       if (intTitulo && intTexto && intTag) {
         if (eixoKey === 'mais_acesso') {
-          intTitulo.textContent = 'Integração C1 (APS) ↔ Vigilância Epidemiológica • Competência: Julho/2026';
+          intTitulo.textContent = `Integração C1 (APS) ↔ Vigilância Epidemiológica • Competência: ${compLabel}`;
           intTexto.textContent = 'Diretriz de Gestão: Unidades com demanda programada > 70% (Regular) restringem o acolhimento de casos febris agudos (Dengue/DNCI), atrasando a notificação oportuna no SINAN. Unidades ≤ 30% precisam converter demanda espontânea em acompanhamento longitudinal.';
           intTag.textContent = 'Vínculo: PQA-VS #06 (DNCI) e #08 (Arboviroses)';
         } else if (eixoKey === 'infantil') {
-          intTitulo.textContent = 'Integração C2 (Puericultura) ↔ SINASC & PNI (Vigilância) • Competência: Julho/2026';
-          intTexto.textContent = 'Diretriz de Gestão: Cruzar nominalmente a Base Local do SINASC com a captação até o 30º dia (52,9% na rede), corrigir a subdigitação antropométrica nas consultas (8,4% com ≥9 Peso/Altura) e realizar busca ativa com ACS das crianças em atraso vacinal.';
+          intTitulo.textContent = `Integração C2 (Puericultura) ↔ SINASC & PNI (Vigilância) • Competência: ${compLabel}`;
+          intTexto.textContent = 'Diretriz de Gestão: Cruzar nominalmente a Base Local do SINASC com a captação até o 30º dia, corrigir a subdigitação antropométrica nas consultas (≥9 Peso/Altura) e realizar busca ativa das crianças em atraso vacinal.';
           intTag.textContent = 'Vínculo: PQA-VS #02 (SINASC) e #04 (Vacinas PNI)';
         } else if (eixoKey === 'gestacao') {
-          intTitulo.textContent = 'Integração C3 (Pré-Natal e Puerpério) ↔ DATHI/SINAN & SINASC • Competência: Julho/2026';
-          intTexto.textContent = 'Diretriz de Gestão: A baixa testagem rápida de Sífilis/HIV no 3º trimestre impacta diretamente o indicador de Sífilis Congênita da Vigilância. Priorizar busca ativa pelo ACS no puerpério e oferta de teste rápido no 3º trimestre em todas as 25 eSF.';
+          intTitulo.textContent = `Integração C3 (Pré-Natal e Puerpério) ↔ DATHI/SINAN & SINASC • Competência: ${compLabel}`;
+          intTexto.textContent = 'Diretriz de Gestão: A baixa testagem rápida de Sífilis/HIV no 3º trimestre impacta diretamente o indicador de Sífilis Congênita da Vigilância. Priorizar busca ativa no puerpério e oferta de teste rápido no 3º trimestre em todas as 25 eSF.';
           intTag.textContent = 'Vínculo: PQA-VS #11 (Sífilis Congênita) e #02 (SINASC)';
-        } else {
-          intTitulo.textContent = `${metaEixo.titulo} • Nota Metodológica de Transparência (Julho/2026)`;
-          intTexto.textContent = 'Limitação declarada: Eixo com estrutura analítica homologada no painel; captação da base nominal por INE junto ao e-Gestor APS programada para o próximo ciclo de atualização da Sala de Situação.';
-          intTag.textContent = 'Status: Estrutura em Homologação';
+        } else if (eixoKey === 'hipertensao') {
+          intTitulo.textContent = `Integração C5 (Hipertensão) ↔ Vigilância de DCNT & Mortalidade (SIM) • Competência: ${compLabel}`;
+          intTexto.textContent = 'Diretriz de Gestão: Manter consultas semestrais, aferição de PA e visitas domiciliares em dia reduz eventos cardiovasculares agudos na UPA/Hospital e impacta a prevenção de óbitos precoces monitorados no SIM.';
+          intTag.textContent = 'Vínculo: PQA-VS #01 (Mortalidade SIM)';
+        } else if (eixoKey === 'idoso') {
+          intTitulo.textContent = `Integração C6 (Pessoa Idosa) ↔ Imunização Influenza (PNI) & SIM • Competência: ${compLabel}`;
+          intTexto.textContent = 'Diretriz de Gestão: A cobertura vacinal contra Influenza na população idosa e o acompanhamento clínico com registro antropométrico previnem internações respiratórias sazonais e complicações evitáveis.';
+          intTag.textContent = 'Vínculo: PQA-VS #01 (SIM) e #04 (PNI)';
+        } else if (eixoKey === 'mulher') {
+          intTitulo.textContent = `Integração C7 (Saúde da Mulher) ↔ SISCAN, HPV (PNI) & Mortalidade • Competência: ${compLabel}`;
+          intTexto.textContent = 'Diretriz de Gestão: Ampliar a cobertura de citopatológico (25–64 anos), mamografia (50–69 anos), vacinação HPV (9–14 anos) e atendimentos em saúde sexual e reprodutiva permite diagnóstico precoce e redução de morbimortalidade evitável.';
+          intTag.textContent = 'Vínculo: PQA-VS #01 (SIM) e #04 (PNI)';
+        } else if (eixoKey === 'diabetes') {
+          intTitulo.textContent = `Integração C4 (Diabetes) ↔ Vigilância de DCNT & Mortalidade (SIM) • Competência: ${compLabel}`;
+          intTexto.textContent = 'Diretriz de Gestão: Solicitação e registro oportuno de HbA1c e exame anual dos pés na APS previnem internações por descompensação metabólica e amputações evitáveis.';
+          intTag.textContent = 'Vínculo: PQA-VS #01 (Mortalidade SIM)';
         }
       }
 
       renderApsDiagnosticCharts(sortedPractices, rankedByAxis, eixoKey, targetEntity.id);
       renderApsDiagnosticTable(sortedPractices, eixoKey, targetEntity);
       renderApsRankingGeralAtendimentos(activeTeams, eixoKey, mediaPropProgMunicipal);
+      renderApsAuditTable(activeTeams, eixoKey, compSel, eqSel);
     }
 
     function renderApsDiagnosticCharts(sortedPractices, rankedTeams, eixoKey, selectedId) {
@@ -1820,12 +2283,21 @@
       const ctxLeft = document.getElementById('chartApsBoasPraticas').getContext('2d');
       if (chartApsBoasPraticasInstance) chartApsBoasPraticasInstance.destroy();
 
-      const maxVal = Math.max(...sortedPractices.map(p => p.val), 1);
+      const isMulherPerc = (eixoKey === 'mulher');
+      const leftData = sortedPractices.map(p => isMulherPerc ? Number(p.perc.toFixed(2)) : p.val);
+      const maxVal = isMulherPerc ? 100 : Math.max(...leftData, 1);
       const colorsLeft = sortedPractices.map((p, idx) => {
         if (idx === 0) return '#10b981';
         if (idx >= sortedPractices.length - 2 && sortedPractices.length > 3) return '#ef4444';
         return '#0284c7';
       });
+
+      const leftSub = document.getElementById('aps-chart-left-subtitle');
+      if (leftSub) {
+        leftSub.textContent = isMulherPerc
+          ? 'Cobertura percentual (%) por faixa etária elegível (passe o cursor para ver numerador/denominador)'
+          : 'Barras horizontais ordenadas com rótulo integral e valor numérico direto';
+      }
 
       chartApsBoasPraticasInstance = new Chart(ctxLeft, {
         type: 'bar',
@@ -1833,8 +2305,8 @@
         data: {
           labels: sortedPractices.map(p => p.label),
           datasets: [{
-            label: 'Registros / Procedimentos Válidos',
-            data: sortedPractices.map(p => p.val),
+            label: isMulherPerc ? 'Cobertura (%)' : 'Registros / Procedimentos Válidos',
+            data: leftData,
             backgroundColor: colorsLeft,
             borderRadius: 5,
             barPercentage: 0.72
@@ -1845,20 +2317,31 @@
           responsive: true,
           maintainAspectRatio: false,
           layout: {
-            padding: { right: 52 }
+            padding: { right: 56 }
           },
           plugins: {
             legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label(ctx) {
+                  const p = sortedPractices[ctx.dataIndex];
+                  if (isMulherPerc && p) {
+                    return `Cobertura: ${fmtNum(p.perc, 2)}% (${fmtNum(p.val, 0)} / ${fmtNum(p.den, 0)})`;
+                  }
+                  return `${ctx.dataset.label}: ${fmtNum(ctx.parsed.x, 0)}`;
+                }
+              }
+            },
             horizontalBarValueLabels: {
               enabled: true,
-              decimals: 0,
-              suffix: ''
+              decimals: isMulherPerc ? 1 : 0,
+              suffix: isMulherPerc ? '%' : ''
             }
           },
           scales: {
             x: {
               beginAtZero: true,
-              suggestedMax: Math.ceil(maxVal * 1.16),
+              suggestedMax: isMulherPerc ? 100 : Math.ceil(maxVal * 1.16),
               grid: { color: gridColor },
               ticks: { color: textColor }
             },
@@ -1905,7 +2388,7 @@
       const ctxRight = document.getElementById('chartApsMiniRanking').getContext('2d');
       if (chartApsMiniRankingInstance) chartApsMiniRankingInstance.destroy();
 
-      const maxRightVal = Math.max(...rankedTeams.map(t => t.scoresPorEixo[eixoKey]), 1);
+      const maxRightVal = Math.max(...rankedTeams.map(t => t.scoresPorEixo[eixoKey] ?? 0), 1);
 
       chartApsMiniRankingInstance = new Chart(ctxRight, {
         type: 'bar',
@@ -1914,7 +2397,7 @@
           labels: rankedTeams.map(t => t.id),
           datasets: [{
             label: 'Pontuação no Eixo',
-            data: rankedTeams.map(t => t.scoresPorEixo[eixoKey]),
+            data: rankedTeams.map(t => t.scoresPorEixo[eixoKey] ?? 0),
             backgroundColor: rankedTeams.map(t => {
               const c = classifyPortaria3493(t.scoresPorEixo[eixoKey], eixoKey).barColor;
               return (t.id === selectedId || selectedId === 'MUNICIPIO') ? c : c + '99';
@@ -1930,7 +2413,17 @@
           layout: {
             padding: { top: 20 }
           },
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title(items) {
+                  const t = rankedTeams[items[0].dataIndex];
+                  return t ? `${t.labelDuplo} (CNES ${t.cnes})` : '';
+                }
+              }
+            }
+          },
           scales: {
             x: { grid: { display: false }, ticks: { color: textColor, font: { size: 10 }, maxRotation: 60, minRotation: 60 } },
             y: { beginAtZero: true, suggestedMax: Math.ceil(maxRightVal * 1.15), grid: { color: gridColor }, ticks: { color: textColor } }
@@ -1945,26 +2438,20 @@
       tbody.innerHTML = '';
 
       const thPerc = document.getElementById('aps-diag-th-perc');
-      if (thPerc) {
-        if (eixoKey === 'mais_acesso') {
-          thPerc.textContent = '% sobre Total de Atendimentos (DN)';
-        } else if (eixoKey === 'infantil') {
-          thPerc.textContent = '% sobre Total de Crianças (DN)';
-        } else if (eixoKey === 'gestacao') {
-          thPerc.textContent = '% sobre Total de Gestantes (DN)';
-        } else {
-          thPerc.textContent = '% sobre 1ª Consulta / Base';
-        }
-      }
-
-      const refBase = eixoKey === 'mais_acesso'
-        ? (targetEntity.totalAtend || 1)
-        : (eixoKey === 'infantil'
-            ? (targetEntity.totalCriancas || 1)
-            : (eixoKey === 'gestacao' ? (targetEntity.totalGestantes || 1) : (sortedPractices[0]?.val || 1)));
+      const thMap = {
+        mais_acesso: '% sobre Total de Atendimentos (DN)',
+        infantil: '% sobre Total de Crianças (DN)',
+        gestacao: '% sobre Total de Gestantes (DN)',
+        diabetes: '% sobre Total de Diabéticos (DN)',
+        hipertensao: '% sobre Total de Hipertensos (DN)',
+        idoso: '% sobre Total de Idosos (DN)',
+        mulher: '% Cobertura (Pontos Obtidos / Peso)'
+      };
+      if (thPerc) thPerc.textContent = thMap[eixoKey] || '% sobre Base';
 
       sortedPractices.forEach((p, idx) => {
-        const percRel = (p.val / refBase) * 100;
+        const refBase = p.den || 1;
+        const percRel = eixoKey === 'mulher' ? p.perc : ((p.val / refBase) * 100);
         let badge = '';
 
         if (eixoKey === 'mais_acesso') {
@@ -1984,6 +2471,8 @@
             badge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Ponto Forte (Líder)</span>';
           } else if (idx >= sortedPractices.length - 2 && sortedPractices.length > 3) {
             badge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Gargalo Prioritário</span>';
+          } else if (idx === sortedPractices.length - 1) {
+            badge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Gargalo Prioritário</span>';
           } else if (percRel >= 50) {
             badge = '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">Adequado</span>';
           } else {
@@ -1992,8 +2481,6 @@
         }
 
         const numDisplay = p.num ? String(p.num).padStart(2, '0') : String(idx + 1).padStart(2, '0');
-
-        // Calcula automaticamente quantos usuários faltam (Busca Ativa) em relação ao total da unidade
         const faltosos = Math.max(0, refBase - p.val);
         const textoFaltosos = eixoKey === 'mais_acesso'
           ? '<span class="text-slate-400 font-normal">Fluxo de Agenda</span>'
@@ -2001,13 +2488,21 @@
               ? `<span class="text-rose-600 dark:text-rose-400 font-bold">${fmtNum(faltosos, 0)} pendentes</span>`
               : `<span class="text-emerald-600 dark:text-emerald-400 font-bold">0 (100% coberto)</span>`);
 
+        const volCell = eixoKey === 'mulher'
+          ? `${fmtNum(p.val, 0)} <span class="text-slate-400 font-normal">/ ${fmtNum(p.den, 0)}</span>`
+          : fmtNum(p.val, 0);
+
+        const percCell = eixoKey === 'mulher'
+          ? `${fmtNum(percRel, 2)}% <span class="text-[10px] text-slate-400">(${fmtNum(p.pts, 2)}/${p.maxPts} pts)</span>`
+          : `${fmtNum(percRel, 2)}%`;
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors';
         tr.innerHTML = `
           <td class="py-2.5 px-4 font-mono text-slate-400">${numDisplay}</td>
           <td class="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200">${p.label}</td>
-          <td class="py-2.5 px-4 text-right tabular-nums font-bold text-slate-900 dark:text-white">${fmtNum(p.val, 0)}</td>
-          <td class="py-2.5 px-4 text-right tabular-nums text-slate-500">${fmtNum(percRel, 2)}%</td>
+          <td class="py-2.5 px-4 text-right tabular-nums font-bold text-slate-900 dark:text-white">${volCell}</td>
+          <td class="py-2.5 px-4 text-right tabular-nums text-slate-500">${percCell}</td>
           <td class="py-2.5 px-4 text-right tabular-nums">${textoFaltosos}</td>
           <td class="py-2.5 px-4 text-center">${badge}</td>
         `;
@@ -2023,15 +2518,24 @@
       const top3 = rankedByScore.slice(0, 3);
       top3.forEach((t, i) => {
         const idx = i + 1;
-        const c = classifyPortaria3493(t.scoresPorEixo[eixoKey], eixoKey);
+        const sc = t.scoresPorEixo[eixoKey] ?? 0;
+        const c = classifyPortaria3493(sc, eixoKey);
         document.getElementById(`podium-${idx}-name`).textContent = t.labelDuplo;
         document.getElementById(`podium-${idx}-cnes`).textContent = `CNES ${t.cnes} • Faixa: ${c.label}`;
-        document.getElementById(`podium-${idx}-score`).textContent = fmtNum(t.scoresPorEixo[eixoKey], 2) + sufixoScore;
+        document.getElementById(`podium-${idx}-score`).textContent = fmtNum(sc, 2) + sufixoScore;
 
         if (eixoKey === 'infantil') {
           document.getElementById(`podium-${idx}-class`).textContent = `${fmtNum(t.totalCriancas, 0)} crianças • ${fmtNum(t.pontosInfantil, 0)} pts`;
         } else if (eixoKey === 'gestacao') {
           document.getElementById(`podium-${idx}-class`).textContent = `${fmtNum(t.totalGestantes, 0)} gestantes ativas`;
+        } else if (eixoKey === 'hipertensao') {
+          document.getElementById(`podium-${idx}-class`).textContent = `${fmtNum(t.totalHipertensos, 0)} hipertensos • ${fmtNum(t.pontosHipertensao, 0)} pts`;
+        } else if (eixoKey === 'idoso') {
+          document.getElementById(`podium-${idx}-class`).textContent = `${fmtNum(t.totalIdosos, 0)} idosos • ${fmtNum(t.pontosIdoso, 0)} pts`;
+        } else if (eixoKey === 'diabetes') {
+          document.getElementById(`podium-${idx}-class`).textContent = `${fmtNum(t.totalDiabeticos, 0)} diabéticos • ${fmtNum(t.pontosDiabetes, 0)} pts`;
+        } else if (eixoKey === 'mulher') {
+          document.getElementById(`podium-${idx}-class`).textContent = `Cito: ${fmtNum(t.praticasMulher[0].pts, 1)} • HPV: ${fmtNum(t.praticasMulher[1].pts, 1)}`;
         } else {
           document.getElementById(`podium-${idx}-class`).textContent = `${fmtNum(t.prog, 0)} prog. • ${fmtNum(t.esp, 0)} esp.`;
         }
@@ -2058,7 +2562,7 @@
       const isDark = document.documentElement.classList.contains('dark');
       const textColor = isDark ? '#cbd5e1' : '#334155';
       const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.25)';
-      const maxScore = Math.max(...rankedByScore.map(t => t.scoresPorEixo[eixoKey]), 1);
+      const maxScore = Math.max(...rankedByScore.map(t => t.scoresPorEixo[eixoKey] ?? 0), 1);
 
       chartApsFullRankingInstance = new Chart(ctxFull, {
         type: 'bar',
@@ -2067,7 +2571,7 @@
           labels: rankedByScore.map((t, i) => `${i + 1}º • ${t.labelDuplo} (${classifyPortaria3493(t.scoresPorEixo[eixoKey], eixoKey).label})`),
           datasets: [{
             label: 'Pontuação no Eixo',
-            data: rankedByScore.map(t => t.scoresPorEixo[eixoKey]),
+            data: rankedByScore.map(t => t.scoresPorEixo[eixoKey] ?? 0),
             backgroundColor: rankedByScore.map(t => classifyPortaria3493(t.scoresPorEixo[eixoKey], eixoKey).barColor),
             borderRadius: 5,
             barPercentage: 0.78
@@ -2107,7 +2611,8 @@
       rankedByScore.forEach((t, idx) => {
         const pos = idx + 1;
         const posMedal = pos === 1 ? '🥇 1º' : (pos === 2 ? '🥈 2º' : (pos === 3 ? '🥉 3º' : `${pos}º`));
-        const c = classifyPortaria3493(t.scoresPorEixo[eixoKey], eixoKey);
+        const sc = t.scoresPorEixo[eixoKey] ?? 0;
+        const c = classifyPortaria3493(sc, eixoKey);
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors';
@@ -2120,7 +2625,7 @@
           <td class="py-2.5 px-4 text-right tabular-nums text-slate-600 dark:text-slate-300">${fmtNum(t.esp, 0)}</td>
           <td class="py-2.5 px-4 text-right tabular-nums font-mono text-slate-500">${fmtNum(t.propProg, 2)}%</td>
           <td class="py-2.5 px-4 text-right tabular-nums font-semibold">
-            ${fmtNum(t.scoresPorEixo[eixoKey], 2)}${sufixoScore}
+            ${fmtNum(sc, 2)}${sufixoScore}
             <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ${c.badgeClass}">${c.label}</span>
           </td>
           <td class="py-2.5 px-4 text-center">
@@ -2133,20 +2638,217 @@
       });
     }
 
-    function exportApsCSV() {
+    // =========================================================================
+    // PLANILHA AUDITÁVEL LÁ EMBAIXO (ESPELHO DA ABA DO GOOGLE SHEETS)
+    // =========================================================================
+    function getAuditSchemaAndRows(eixoKey, compSel, showAllMonths) {
+      const colsByAxis = {
+        mais_acesso: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'demanda_programada', 'total_atendimentos', 'demanda_espontanea', 'pontuacao'],
+        infantil: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'p1_1cons_30d', 'p2_9cons_2a', 'p3_9peso_altura', 'p4_2vis_acs', 'p5_vacinas', 'somatorio_pontos', 'total_criancas', 'pontuacao'],
+        gestacao: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'p1_1cons_12sem', 'p2_7cons_pn', 'p3_7pa', 'p4_7peso_altura', 'p5_3vis_acs_pn', 'p6_dtpa', 'p7_testes_1tri', 'p8_testes_3tri', 'p9_cons_puerperio', 'p10_vis_acs_puerperio', 'p11_saude_bucal', 'somatorio_pontos', 'total_gestantes', 'pontuacao'],
+        diabetes: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'p1_consulta_6m', 'p2_pa_6m', 'p3_peso_altura_12m', 'p4_2vis_acs_12m', 'p5_hba1c_12m', 'p6_exame_pes_12m', 'somatorio_pontos', 'total_diabeticos', 'pontuacao'],
+        hipertensao: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'p1_consulta_6m', 'p2_pa_6m', 'p3_peso_altura_12m', 'p4_2vis_acs_12m', 'somatorio_pontos', 'total_hipertensos', 'pontuacao'],
+        idoso: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'p1_consulta_12m', 'p2_peso_altura_12m', 'p3_2vis_acs_12m', 'p4_vacina_influenza_12m', 'somatorio_pontos', 'total_idosos', 'pontuacao'],
+        mulher: ['competencia', 'equipe', 'cnes', 'ine', 'nome_ubs', 'p1_cito_num', 'p1_cito_den', 'p1_cito_pts', 'p2_hpv_num', 'p2_hpv_den', 'p2_hpv_pts', 'p3_ssr_num', 'p3_ssr_den', 'p3_ssr_pts', 'p4_mamo_num', 'p4_mamo_den', 'p4_mamo_pts', 'pontuacao']
+      };
+      const cols = colsByAxis[eixoKey] || [];
+      const comps = showAllMonths ? getAllCompetencias() : [compSel];
+      const rows = [];
+
+      comps.forEach(cKey => {
+        const teams = getActiveApsTeams(cKey);
+        teams.forEach(t => {
+          const storeRec = APS_STORE[cKey]?.[eixoKey]?.[t.id];
+          if (!storeRec) return;
+
+          if (eixoKey === 'mais_acesso') {
+            rows.push([cKey, t.id, t.cnes, t.ine, t.nomeUbs, storeRec.prog, storeRec.total, storeRec.esp, storeRec.score]);
+          } else if (eixoKey === 'infantil') {
+            rows.push([cKey, t.id, t.cnes, t.ine, t.nomeUbs, ...storeRec.praticas, storeRec.pts, storeRec.total, storeRec.score]);
+          } else if (eixoKey === 'gestacao') {
+            rows.push([cKey, t.id, t.cnes, t.ine, t.nomeUbs, ...storeRec.praticas, storeRec.pts, storeRec.total, storeRec.score]);
+          } else if (eixoKey === 'diabetes') {
+            rows.push([cKey, t.id, t.cnes, t.ine, t.nomeUbs, ...storeRec.praticas, storeRec.pts, storeRec.total, storeRec.score]);
+          } else if (eixoKey === 'hipertensao') {
+            rows.push([cKey, t.id, t.cnes, t.ine, t.nomeUbs, ...storeRec.praticas, storeRec.pts, storeRec.total, storeRec.score]);
+          } else if (eixoKey === 'idoso') {
+            rows.push([cKey, t.id, t.cnes, t.ine, t.nomeUbs, ...storeRec.praticas, storeRec.pts, storeRec.total, storeRec.score]);
+          } else if (eixoKey === 'mulher') {
+            const p = storeRec.praticas;
+            rows.push([
+              cKey, t.id, t.cnes, t.ine, t.nomeUbs,
+              p[0].num, p[0].den, p[0].pts,
+              p[1].num, p[1].den, p[1].pts,
+              p[2].num, p[2].den, p[2].pts,
+              p[3].num, p[3].den, p[3].pts,
+              storeRec.score
+            ]);
+          }
+        });
+      });
+
+      return { cols, rows };
+    }
+
+    function renderApsAuditTable(activeTeamsArg, eixoKeyArg, compSelArg, eqSelArg) {
+      const eixoKey = eixoKeyArg || document.getElementById('aps-select-eixo')?.value || 'mais_acesso';
+      const compSel = compSelArg || document.getElementById('aps-select-mes')?.value || getAllCompetencias()[0];
+      const eqSel = eqSelArg || document.getElementById('aps-select-equipe')?.value || 'ESF 10';
+      const showAllMonths = !!document.getElementById('aps-audit-all-months')?.checked;
+      const search = (document.getElementById('aps-audit-search')?.value || '').trim().toLowerCase();
+
+      const metaEixo = APS_EIXOS_META[eixoKey];
+      const tabName = APS_TAB_BY_AXIS[eixoKey];
+      const spreadsheetId = getSpreadsheetId();
+      const sheetEditUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/edit`;
+
+      const openLink = document.getElementById('aps-audit-open-sheets');
+      if (openLink) openLink.href = sheetEditUrl;
+      const emptyOpenLink = document.getElementById('aps-empty-open-sheets');
+      if (emptyOpenLink) emptyOpenLink.href = sheetEditUrl;
+      const pqavsOpenLink = document.getElementById('pqavs-open-sheets-link');
+      if (pqavsOpenLink) pqavsOpenLink.href = sheetEditUrl;
+
+      const titleEl = document.getElementById('aps-audit-title');
+      const tabBadge = document.getElementById('aps-audit-tab-badge');
+      const statusEl = document.getElementById('aps-audit-sync-status');
+      if (titleEl) {
+        titleEl.textContent = `Planilha Auditável da Base Sincronizada — ${metaEixo.curto} (${showAllMonths ? 'Todas as Competências' : formatCompetenciaLabel(compSel, false)})`;
+      }
+      if (tabBadge) {
+        tabBadge.textContent = tabName ? `Aba Google Sheets: ${tabName}` : 'Sem aba vinculada ainda';
+      }
+      if (statusEl) {
+        statusEl.textContent = `${apsSyncState.lastSyncText} • Clique em qualquer linha para inspecionar a equipe nos gráficos acima.`;
+      }
+
+      const thead = document.getElementById('aps-audit-thead');
+      const tbody = document.getElementById('aps-audit-tbody');
+      const tfoot = document.getElementById('aps-audit-tfoot');
+      if (!thead || !tbody || !tfoot) return;
+
+      if (!tabName) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td class="p-6 text-center text-slate-500">Este eixo complementar (Anexo V) ainda não possui aba na Planilha Google.</td></tr>';
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      const { cols, rows } = getAuditSchemaAndRows(eixoKey, compSel, showAllMonths);
+      const filteredRows = search
+        ? rows.filter(r => r.slice(0, 5).some(cell => String(cell).toLowerCase().includes(search)))
+        : rows;
+
+      thead.innerHTML = `<tr>${cols.map((c, idx) => `<th class="py-2.5 px-3 whitespace-nowrap ${idx >= 5 ? 'text-right' : 'text-left'}">${c}</th>`).join('')}</tr>`;
+
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${cols.length}" class="p-6 text-center text-slate-500">Nenhum registro encontrado nesta aba para os filtros atuais. Preencha a aba <strong>${tabName}</strong> no Google Sheets para exibir linhas aqui.</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filteredRows.forEach(r => {
+        const isSel = (r[1] === eqSel && r[0] === compSel);
+        const tr = document.createElement('tr');
+        tr.onclick = () => {
+          const selMes = document.getElementById('aps-select-mes');
+          const selEq = document.getElementById('aps-select-equipe');
+          if (selMes && selMes.value !== r[0]) selMes.value = r[0];
+          if (selEq) selEq.value = r[1];
+          renderApsView();
+        };
+        tr.className = isSel
+          ? 'bg-sky-50/90 dark:bg-sky-950/50 cursor-pointer font-semibold transition-colors'
+          : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 cursor-pointer transition-colors';
+
+        tr.innerHTML = r.map((val, idx) => {
+          if (idx === 0) return `<td class="py-2 px-3 font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">${val}</td>`;
+          if (idx === 1) return `<td class="py-2 px-3 font-mono font-bold whitespace-nowrap text-sky-700 dark:text-sky-400">${val}</td>`;
+          if (idx === 2 || idx === 3) return `<td class="py-2 px-3 font-mono whitespace-nowrap text-slate-500">${val}</td>`;
+          if (idx === 4) return `<td class="py-2 px-3 whitespace-nowrap text-slate-800 dark:text-slate-200">${val}</td>`;
+          const isDecimal = cols[idx] === 'pontuacao' || cols[idx].endsWith('_pts');
+          return `<td class="py-2 px-3 text-right tabular-nums whitespace-nowrap ${cols[idx] === 'pontuacao' ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-300'}">${fmtNum(val, isDecimal ? 2 : 0)}</td>`;
+        }).join('');
+        tbody.appendChild(tr);
+      });
+
+      // Rodapé consolidado (Soma dos volumes / Média da pontuação)
+      const footCells = cols.map((col, idx) => {
+        if (idx === 0) return `<td class="py-2.5 px-3 whitespace-nowrap text-slate-700 dark:text-slate-200">CONSOLIDADO</td>`;
+        if (idx === 1) return `<td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${filteredRows.length} linhas</td>`;
+        if (idx <= 4) return `<td class="py-2.5 px-3"></td>`;
+        const nums = filteredRows.map(r => Number(r[idx]) || 0);
+        const sum = nums.reduce((a, b) => a + b, 0);
+        const avg = sum / nums.length;
+        const isScore = (col === 'pontuacao' || col.endsWith('_pts'));
+        return `<td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-slate-900 dark:text-white">${isScore ? 'Média: ' + fmtNum(avg, 2) : fmtNum(sum, 0)}</td>`;
+      }).join('');
+      tfoot.innerHTML = `<tr>${footCells}</tr>`;
+    }
+
+    function toggleEmbeddedGoogleSheet() {
+      const wrap = document.getElementById('aps-embedded-sheet-wrap');
+      const iframe = document.getElementById('aps-embedded-sheet-iframe');
+      const btn = document.getElementById('aps-btn-toggle-embed');
+      if (!wrap || !iframe) return;
+
+      const isHidden = wrap.classList.contains('hidden');
+      if (isHidden) {
+        const sid = getSpreadsheetId();
+        const targetSrc = `https://docs.google.com/spreadsheets/d/${sid}/htmlembed?widget=true&headers=false`;
+        if (iframe.getAttribute('src') !== targetSrc) {
+          iframe.setAttribute('src', targetSrc);
+        }
+        wrap.classList.remove('hidden');
+        if (btn) btn.innerHTML = `<i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Ocultar Planilha Incorporada`;
+      } else {
+        wrap.classList.add('hidden');
+        if (btn) btn.innerHTML = `<i data-lucide="table" class="w-3.5 h-3.5"></i> Visualizar Google Sheets Incorporado`;
+      }
+      lucide.createIcons();
+    }
+
+    function exportApsAuditCSV() {
       const eixoKey = document.getElementById('aps-select-eixo')?.value || 'mais_acesso';
-      const activeTeams = sortTeamsByAxis(getActiveApsTeams(), eixoKey);
-      const header = 'posicao,cnes,ubs,equipe,bairro,total_geral_atendimentos,demanda_programada,demanda_espontanea,perc_programada,pontuacao_eixo_atual,faixa';
-      const rows = activeTeams.map((t, i) => `${i + 1},${t.cnes},"${t.ubs}",${t.id},"${t.bairro}",${t.totalAtend},${t.prog},${t.esp},${t.propProg},${t.scoresPorEixo[eixoKey]},"${classifyPortaria3493(t.scoresPorEixo[eixoKey], eixoKey).label}"`);
-      const csv = [header, ...rows].join('\n');
+      const compSel = document.getElementById('aps-select-mes')?.value || getAllCompetencias()[0];
+      const showAllMonths = !!document.getElementById('aps-audit-all-months')?.checked;
+      const tabName = APS_TAB_BY_AXIS[eixoKey] || 'APS';
+      const { cols, rows } = getAuditSchemaAndRows(eixoKey, compSel, showAllMonths);
+      if (!cols.length) return;
+
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csvLines = [cols.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))];
+      const csv = '\uFEFF' + csvLines.join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ranking_25_esf_${eixoKey}_planaltina.csv`;
+      a.download = `${tabName}_${showAllMonths ? 'historico' : compSel}_planaltina.csv`;
       a.click();
     }
 
+    function exportApsCSV() {
+      const eixoKey = document.getElementById('aps-select-eixo')?.value || 'mais_acesso';
+      const compSel = document.getElementById('aps-select-mes')?.value || getAllCompetencias()[0];
+      if (!hasAxisDataInCompetencia(eixoKey, compSel)) {
+        exportApsAuditCSV();
+        return;
+      }
+      const activeTeams = sortTeamsByAxis(getActiveApsTeams(compSel), eixoKey);
+      const header = 'competencia,posicao,cnes,ine,nome_ubs,equipe,total_geral_atendimentos,demanda_programada,demanda_espontanea,perc_programada,pontuacao_eixo_atual,faixa';
+      const rows = activeTeams.map((t, i) => {
+        const sc = t.scoresPorEixo[eixoKey] ?? 0;
+        return `${compSel},${i + 1},${t.cnes},${t.ine},"${t.nomeUbs}",${t.id},${t.totalAtend},${t.prog},${t.esp},${t.propProg},${sc},"${classifyPortaria3493(sc, eixoKey).label}"`;
+      });
+      const csv = '\uFEFF' + [header, ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ranking_25_esf_${eixoKey}_${compSel}_planaltina.csv`;
+      a.click();
+    }
     // =========================================================================
     // 3. FUNÇÕES DO MÓDULO PQA-VS (14 INDICADORES)
     // =========================================================================
@@ -2676,12 +3378,13 @@
       }).addTo(mapInstance);
 
       const pontosSaude = [
-        { nome: 'Secretaria Municipal de Saúde / Vigilância em Saúde', coords: [-15.4528, -47.6142], status: 'Sede Administrativa • Sala de Situação (14 Ind. PQA-VS + 25 eSF)' },
-        { nome: 'UBS ESF 04 e ESF 19 Qd 02 Leste (CNES 2438631)', coords: [-15.4450, -47.6040], status: '1º e 2º Lugar C1 Mais Acesso (Faixa Ótimo: eSF 04 com 58,12% e eSF 19 com 52,19%)' },
-        { nome: 'UBS ESF 03 Qd 04 Leste (CNES 2438666)', coords: [-15.4495, -47.6015], status: 'eSF 03 • 1º Lugar C2 Infantil (30,17 pts) e 2º Lugar C3 Gestação (50,64 pts)' },
-        { nome: 'UBS ESF 01 Qd 03 Setor Oeste (CNES 2440253)', coords: [-15.4560, -47.6240], status: 'eSF 01 • 574 atendimentos no mês (C3 Gestação: 35,55 pts)' },
-        { nome: 'UBS ESF 10 Parque Itapuã I (CNES 2438593)', coords: [-15.4480, -47.5990], status: 'eSF 10 • 548 atendimentos (77,01% prog. • Alerta Agenda >70%) | 64 gestantes' },
-        { nome: 'UBS Jardim Paquetá (CNES 2437562)', coords: [-15.4650, -47.6180], status: 'eSF 11 e eSF 18 • 176 crianças (0 a 2 anos) e 88 gestantes vinculadas' }
+        { nome: 'Secretaria Municipal de Saúde / Vigilância em Saúde', coords: [-15.4528, -47.6142], status: 'Sede Administrativa • Sala de Situação (14 Ind. PQA-VS + 25 eSF em 22 UBS)' },
+        { nome: 'UBS 04/19 • Setor Leste (CNES 2438631)', coords: [-15.4450, -47.6040], status: 'eSF 04 (58,12%) e eSF 19 (52,19%) • Faixa Ótimo no C1 Mais Acesso' },
+        { nome: 'UBS 02 Norte (CNES 2438607)', coords: [-15.4415, -47.6115], status: 'eSF 07 e eSF 22 • 1.084 atendimentos no mês' },
+        { nome: 'UBS 03 • Setor Leste (CNES 2438666)', coords: [-15.4495, -47.6015], status: 'eSF 03 • 1º Lugar C2 Infantil (30,17 pts) e 1º Lugar C7 Mulher (53,36 pts)' },
+        { nome: 'UBS 01 • Setor Oeste (CNES 2440253)', coords: [-15.4560, -47.6240], status: 'eSF 01 • 574 atendimentos no mês (C3 Gestação: 35,55 pts)' },
+        { nome: 'UBS 10 • Parque Itapuã I (CNES 2438593)', coords: [-15.4480, -47.5990], status: 'eSF 10 • 548 atendimentos (77,01% prog. • Alerta Agenda >70%) | 64 gestantes' },
+        { nome: 'UBS 11/18 • Jardim Paquetá (CNES 2437562)', coords: [-15.4650, -47.6180], status: 'eSF 11 e eSF 18 • 176 crianças (0 a 2 anos) e 88 gestantes vinculadas' }
       ];
 
       pontosSaude.forEach(p => {
@@ -2826,67 +3529,262 @@
       downloadTemplateCSV();
     }
 
-    async function connectGoogleSheets(silent = false) {
-      const inputEl = document.getElementById('sheets-csv-url');
-      const url = (inputEl?.value || DEFAULT_SHEETS_CSV_URL).trim();
-      if (!url) {
-        if (!silent) alert('Cole a URL pública CSV gerada pelo Google Sheets.');
+    async function fetchSheetTabCSV(spreadsheetId, tabName) {
+      const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} em ${tabName}`);
+      return await res.text();
+    }
+
+    function ensureStoreBucket(comp, eixoKey) {
+      if (!APS_STORE[comp]) {
+        APS_STORE[comp] = { mais_acesso: {}, infantil: {}, gestacao: {}, diabetes: {}, hipertensao: {}, idoso: {}, mulher: {} };
+      }
+      if (!APS_STORE[comp][eixoKey]) APS_STORE[comp][eixoKey] = {};
+    }
+
+    function applyApsTabToStore(eixoKey, csvText) {
+      const rows = csvToObjects(csvText);
+      const bucketByComp = {};
+      let validCount = 0;
+
+      rows.forEach(r => {
+        const comp = normalizeCompetencia(r['competencia']);
+        const eq = normalizeEquipeId(r['equipe']);
+        if (!comp || !eq || !/^ESF \d{2}$/.test(eq)) return;
+        validCount++;
+        if (!bucketByComp[comp]) bucketByComp[comp] = {};
+
+        if (eixoKey === 'mais_acesso') {
+          const prog = parseNumBR(r['demanda_programada']) ?? 0;
+          const total = parseNumBR(r['total_atendimentos']) ?? 0;
+          const esp = parseNumBR(r['demanda_espontanea']) ?? Math.max(0, total - prog);
+          const sc = parseNumBR(r['pontuacao']) ?? (total > 0 ? Number(((prog / total) * 100).toFixed(2)) : 0);
+          bucketByComp[comp][eq] = { prog, total, esp, score: sc };
+        } else if (eixoKey === 'infantil') {
+          const p = [
+            parseNumBR(r['p1_1cons_30d']) ?? 0,
+            parseNumBR(r['p2_9cons_2a']) ?? 0,
+            parseNumBR(r['p3_9peso_altura']) ?? 0,
+            parseNumBR(r['p4_2vis_acs']) ?? 0,
+            parseNumBR(r['p5_vacinas']) ?? 0
+          ];
+          const pts = parseNumBR(r['somatorio_pontos']) ?? (p.reduce((a, b) => a + b, 0) * 20);
+          const total = parseNumBR(r['total_criancas']) ?? 0;
+          const sc = parseNumBR(r['pontuacao']) ?? (total > 0 ? Number((pts / total).toFixed(2)) : 0);
+          bucketByComp[comp][eq] = { praticas: p, pts, total, score: sc };
+        } else if (eixoKey === 'gestacao') {
+          const p = [
+            parseNumBR(r['p1_1cons_12sem']) ?? 0,
+            parseNumBR(r['p2_7cons_pn']) ?? 0,
+            parseNumBR(r['p3_7pa']) ?? 0,
+            parseNumBR(r['p4_7peso_altura']) ?? 0,
+            parseNumBR(r['p5_3vis_acs_pn']) ?? 0,
+            parseNumBR(r['p6_dtpa']) ?? 0,
+            parseNumBR(r['p7_testes_1tri']) ?? 0,
+            parseNumBR(r['p8_testes_3tri']) ?? 0,
+            parseNumBR(r['p9_cons_puerperio']) ?? 0,
+            parseNumBR(r['p10_vis_acs_puerperio']) ?? 0,
+            parseNumBR(r['p11_saude_bucal']) ?? 0
+          ];
+          const calcPts = p[0] * 10 + p.slice(1).reduce((a, b) => a + b, 0) * 9;
+          const pts = parseNumBR(r['somatorio_pontos']) ?? calcPts;
+          const total = parseNumBR(r['total_gestantes']) ?? 0;
+          const sc = parseNumBR(r['pontuacao']) ?? (total > 0 ? Number((pts / total).toFixed(2)) : 0);
+          bucketByComp[comp][eq] = { praticas: p, pts, total, score: sc };
+        } else if (eixoKey === 'diabetes') {
+          const p = [
+            parseNumBR(r['p1_consulta_6m']) ?? 0,
+            parseNumBR(r['p2_pa_6m']) ?? 0,
+            parseNumBR(r['p3_peso_altura_12m']) ?? 0,
+            parseNumBR(r['p4_2vis_acs_12m']) ?? 0,
+            parseNumBR(r['p5_hba1c_12m']) ?? 0,
+            parseNumBR(r['p6_exame_pes_12m']) ?? 0
+          ];
+          const calcPts = p[0] * 20 + p[1] * 15 + p[2] * 15 + p[3] * 20 + p[4] * 15 + p[5] * 15;
+          const pts = parseNumBR(r['somatorio_pontos']) ?? calcPts;
+          const total = parseNumBR(r['total_diabeticos']) ?? 0;
+          const sc = parseNumBR(r['pontuacao']) ?? (total > 0 ? Number((pts / total).toFixed(2)) : 0);
+          bucketByComp[comp][eq] = { praticas: p, pts, total, score: sc };
+        } else if (eixoKey === 'hipertensao') {
+          const p = [
+            parseNumBR(r['p1_consulta_6m']) ?? 0,
+            parseNumBR(r['p2_pa_6m']) ?? 0,
+            parseNumBR(r['p3_peso_altura_12m']) ?? 0,
+            parseNumBR(r['p4_2vis_acs_12m']) ?? 0
+          ];
+          const pts = parseNumBR(r['somatorio_pontos']) ?? (p.reduce((a, b) => a + b, 0) * 25);
+          const total = parseNumBR(r['total_hipertensos']) ?? 0;
+          const sc = parseNumBR(r['pontuacao']) ?? (total > 0 ? Number((pts / total).toFixed(2)) : 0);
+          bucketByComp[comp][eq] = { praticas: p, pts, total, score: sc };
+        } else if (eixoKey === 'idoso') {
+          const p = [
+            parseNumBR(r['p1_consulta_12m']) ?? 0,
+            parseNumBR(r['p2_peso_altura_12m']) ?? 0,
+            parseNumBR(r['p3_2vis_acs_12m']) ?? 0,
+            parseNumBR(r['p4_vacina_influenza_12m']) ?? 0
+          ];
+          const pts = parseNumBR(r['somatorio_pontos']) ?? (p.reduce((a, b) => a + b, 0) * 25);
+          const total = parseNumBR(r['total_idosos']) ?? 0;
+          const sc = parseNumBR(r['pontuacao']) ?? (total > 0 ? Number((pts / total).toFixed(2)) : 0);
+          bucketByComp[comp][eq] = { praticas: p, pts, total, score: sc };
+        } else if (eixoKey === 'mulher') {
+          const citoN = parseNumBR(r['p1_cito_num']) ?? 0;
+          const citoD = parseNumBR(r['p1_cito_den']) ?? 0;
+          const citoP = parseNumBR(r['p1_cito_pts']) ?? (citoD > 0 ? Number(((citoN / citoD) * 20).toFixed(2)) : 0);
+          const hpvN = parseNumBR(r['p2_hpv_num']) ?? 0;
+          const hpvD = parseNumBR(r['p2_hpv_den']) ?? 0;
+          const hpvP = parseNumBR(r['p2_hpv_pts']) ?? (hpvD > 0 ? Number(((hpvN / hpvD) * 30).toFixed(2)) : 0);
+          const ssrN = parseNumBR(r['p3_ssr_num']) ?? 0;
+          const ssrD = parseNumBR(r['p3_ssr_den']) ?? 0;
+          const ssrP = parseNumBR(r['p3_ssr_pts']) ?? (ssrD > 0 ? Number(((ssrN / ssrD) * 30).toFixed(2)) : 0);
+          const mamoN = parseNumBR(r['p4_mamo_num']) ?? 0;
+          const mamoD = parseNumBR(r['p4_mamo_den']) ?? 0;
+          const mamoP = parseNumBR(r['p4_mamo_pts']) ?? (mamoD > 0 ? Number(((mamoN / mamoD) * 20).toFixed(2)) : 0);
+          const sc = parseNumBR(r['pontuacao']) ?? Number((citoP + hpvP + ssrP + mamoP).toFixed(2));
+          bucketByComp[comp][eq] = {
+            praticas: [
+              { num: citoN, den: citoD, pts: citoP },
+              { num: hpvN, den: hpvD, pts: hpvP },
+              { num: ssrN, den: ssrD, pts: ssrP },
+              { num: mamoN, den: mamoD, pts: mamoP }
+            ],
+            score: sc
+          };
+        }
+      });
+
+      if (validCount > 0) {
+        Object.keys(APS_STORE).forEach(cKey => {
+          if (APS_STORE[cKey]) APS_STORE[cKey][eixoKey] = {};
+        });
+        Object.keys(bucketByComp).forEach(cKey => {
+          ensureStoreBucket(cKey, eixoKey);
+          APS_STORE[cKey][eixoKey] = bucketByComp[cKey];
+        });
+      }
+      return validCount;
+    }
+
+    async function syncAllFromGoogleSheets(silent = false) {
+      const spreadsheetId = getSpreadsheetId();
+      const pqavsInput = document.getElementById('sheets-csv-url');
+      const pqavsUrl = (pqavsInput?.value || DEFAULT_SHEETS_CSV_URL).trim();
+
+      if (!spreadsheetId) {
+        if (!silent) alert('Informe o ID da Planilha Google oficial.');
         return;
       }
+
+      const apsTabEntries = [
+        ['mais_acesso', 'APS_C1_MaisAcesso'],
+        ['infantil', 'APS_C2_Infantil'],
+        ['gestacao', 'APS_C3_Gestacao'],
+        ['diabetes', 'APS_C4_Diabetes'],
+        ['hipertensao', 'APS_C5_Hipertensao'],
+        ['idoso', 'APS_C6_Idoso'],
+        ['mulher', 'APS_C7_Mulher_Cancer']
+      ];
+
       try {
-        const cacheBusterUrl = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
-        const res = await fetch(cacheBusterUrl);
-        const text = await res.text();
-        const lines = text.trim().split(/\r?\n/);
+        const pqavsPromise = fetch(pqavsUrl + (pqavsUrl.includes('?') ? '&' : '?') + '_t=' + Date.now()).then(r => r.text());
+        const cadPromise = fetchSheetTabCSV(spreadsheetId, 'APS_Cadastro_UBS');
+        const apsPromises = apsTabEntries.map(([, tab]) => fetchSheetTabCSV(spreadsheetId, tab));
 
-        const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/^"|"$/g, ''));
-        const colMap = {};
-        headers.forEach((h, idx) => { colMap[h] = idx; });
+        const results = await Promise.allSettled([pqavsPromise, cadPromise, ...apsPromises]);
 
-        for (let i = 1; i < lines.length; i++) {
-          const cols = [];
-          let current = '';
-          let inQuotes = false;
-          for (let char of lines[i]) {
-            if (char === '"') {
-              inQuotes = !inQuotes;
-            } else if (char === ',' && !inQuotes) {
-              cols.push(current);
-              current = '';
-            } else {
-              current += char;
-            }
-          }
-          cols.push(current);
-
-          const key = (cols[colMap['indicador']] || '').trim().toLowerCase();
-          if (key && DATABASE[key]) {
-            if (colMap['titulo'] !== undefined && cols[colMap['titulo']]?.trim()) {
-              DATABASE[key].titulo = cols[colMap['titulo']].trim();
-            }
-            if (colMap['meta_anual'] !== undefined) {
-              DATABASE[key].metaAnual = parseCSVNumber(cols[colMap['meta_anual']]) ?? DATABASE[key].metaAnual;
-            }
-            if (colMap['meta_mensal'] !== undefined) {
-              DATABASE[key].metaMensal = parseCSVNumber(cols[colMap['meta_mensal']]) ?? DATABASE[key].metaMensal;
-            }
-
-            DATABASE[key].mensalReal = MESES.map(mes => {
-              if (colMap[mes] !== undefined) {
-                return parseCSVNumber(cols[colMap[mes]]);
+        // 1. Atualiza PQA-VS (Página1)
+        let pqavsOk = false;
+        if (results[0].status === 'fulfilled' && results[0].value) {
+          const rows = parseCSV(results[0].value);
+          if (rows.length >= 2) {
+            const headers = rows[0].map(h => h.trim().toLowerCase());
+            const colMap = {};
+            headers.forEach((h, idx) => { colMap[h] = idx; });
+            for (let i = 1; i < rows.length; i++) {
+              const cols = rows[i];
+              const key = (cols[colMap['indicador']] || '').trim().toLowerCase();
+              if (key && DATABASE[key]) {
+                if (colMap['titulo'] !== undefined && cols[colMap['titulo']]?.trim()) {
+                  DATABASE[key].titulo = cols[colMap['titulo']].trim();
+                }
+                if (colMap['meta_anual'] !== undefined) {
+                  DATABASE[key].metaAnual = parseNumBR(cols[colMap['meta_anual']]) ?? DATABASE[key].metaAnual;
+                }
+                if (colMap['meta_mensal'] !== undefined) {
+                  DATABASE[key].metaMensal = parseNumBR(cols[colMap['meta_mensal']]) ?? DATABASE[key].metaMensal;
+                }
+                DATABASE[key].mensalReal = MESES.map(mes => colMap[mes] !== undefined ? parseNumBR(cols[colMap[mes]]) : null);
               }
-              return null;
-            });
+            }
+            pqavsOk = true;
           }
         }
-        localStorage.setItem('sms_planaltina_sheets_url', url);
-        document.getElementById('data-source-label').textContent = 'Bases Locais & e-Gestor (Ativo)';
+
+        // 2. Atualiza Catálogo Popular de UBS (APS_Cadastro_UBS)
+        const syncedTabs = [];
+        if (results[1].status === 'fulfilled' && results[1].value) {
+          const cadObjs = csvToObjects(results[1].value);
+          const parsedCad = cadObjs
+            .filter(r => normalizeEquipeId(r['equipe']))
+            .map(r => ({
+              id: normalizeEquipeId(r['equipe']),
+              nomeUbs: (r['nome_ubs'] || '').trim() || normalizeEquipeId(r['equipe']),
+              bairro: (r['bairro'] || '').trim(),
+              cnes: String(r['cnes'] || '').trim().replace(/^'/, ''),
+              ine: String(r['ine'] || '').trim().replace(/^'/, ''),
+              nomeOficial: (r['nome_oficial_cnes'] || '').trim(),
+              status: (r['status'] || 'ATIVA').trim().toUpperCase()
+            }));
+          if (parsedCad.length >= 1) {
+            APS_CATALOG = parsedCad;
+            syncedTabs.push('APS_Cadastro_UBS');
+          }
+        }
+
+        // 3. Atualiza cada aba APS_C1..C7
+        apsTabEntries.forEach(([eixoKey, tabName], idx) => {
+          const res = results[2 + idx];
+          if (res.status === 'fulfilled' && res.value) {
+            const count = applyApsTabToStore(eixoKey, res.value);
+            if (count > 0) syncedTabs.push(tabName);
+          }
+        });
+
+        localStorage.setItem('sms_planaltina_spreadsheet_id', spreadsheetId);
+        if (pqavsUrl) localStorage.setItem('sms_planaltina_sheets_url', pqavsUrl);
+
+        const horaAgora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        if (syncedTabs.length > 0 || pqavsOk) {
+          apsSyncState.liveSynced = true;
+          apsSyncState.tabsSynced = syncedTabs;
+          apsSyncState.lastSyncText = `Sincronizado ao vivo com Google Sheets às ${horaAgora} (${syncedTabs.length} abas APS + PQA-VS)`;
+          const dsLabel = document.getElementById('data-source-label');
+          if (dsLabel) dsLabel.textContent = 'Google Sheets (PQA-VS + APS Ativo)';
+          const apsBadge = document.getElementById('aps-sync-source-badge');
+          if (apsBadge) apsBadge.innerHTML = `<strong>Fonte:</strong> Google Sheets ao vivo (SIAPS • ${horaAgora})`;
+        } else {
+          apsSyncState.lastSyncText = 'Sem resposta de rede da planilha; exibindo base local embarcada (Julho/2026).';
+        }
+
+        populateApsCompetencias();
+        populateApsTeamDropdown(true);
+        updateExecutiveApsCard();
         renderPqavs(currentIndicatorKey);
+        if (!document.getElementById('tab-aps').classList.contains('hidden') || true) {
+          renderApsView();
+        }
         if (!silent) closeSheetsModal();
       } catch (e) {
-        console.warn("Aviso na leitura automática do CSV:", e);
-        if (!silent) alert('Erro ao processar os dados da planilha. Verifique se o link está publicado como CSV.');
+        console.warn('Aviso na sincronização Google Sheets:', e);
+        apsSyncState.lastSyncText = 'Falha pontual na sincronização online; exibindo base local embarcada.';
+        renderApsAuditTable();
+        if (!silent) alert('Não foi possível sincronizar com o Google Sheets agora. Verifique a conexão e se a planilha está acessível.');
       }
+    }
+
+    async function connectGoogleSheets(silent = false) {
+      return syncAllFromGoogleSheets(silent);
     }
 
     function unlockAdminMode() {
@@ -2896,17 +3794,22 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedUrl = localStorage.getItem('sms_planaltina_sheets_url') || DEFAULT_SHEETS_CSV_URL;
+      const savedSid = localStorage.getItem('sms_planaltina_spreadsheet_id') || DEFAULT_SPREADSHEET_ID;
       const inputEl = document.getElementById('sheets-csv-url');
       if (inputEl) inputEl.value = savedUrl;
+      const sidInputEl = document.getElementById('sheets-spreadsheet-id');
+      if (sidInputEl) sidInputEl.value = savedSid;
 
-      // Se você acessar o link com ?admin=1 no final, libera o botão automaticamente
       if (window.location.search.includes('admin=1')) {
         unlockAdminMode();
       }
 
+      populateApsCompetencias();
+      populateApsTeamDropdown(true);
+      updateExecutiveApsCard();
       renderPqavs('sinasc');
-      populateApsTeamDropdown();
-      connectGoogleSheets(true);
+      renderApsView();
+      syncAllFromGoogleSheets(true);
     });
   </script>
 </body>
